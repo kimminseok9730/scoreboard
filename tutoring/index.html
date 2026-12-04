@@ -95,6 +95,42 @@ header .btn:not(.line){background:#fff;color:var(--dk)}
 .logs div{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid #2a2c34;font-size:13px}
 .logs div:first-child{border-top:0}
 .logs time{color:#8b909b;font-variant-numeric:tabular-nums}
+.strip{position:relative;height:64px;margin:10px 6px 6px}
+.strip .ax{position:absolute;left:0;right:0;top:30px;height:2px;background:#2a2c34;border-radius:1px}
+.strip i{position:absolute;top:25px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#4a4d57;border:2px solid #1c1d23}
+.strip i.me{width:18px;height:18px;margin-left:-9px;top:22px;background:var(--acc);border-color:#fff;z-index:1}
+.strip .ml{position:absolute;top:0;transform:translateX(-50%);font-size:12px;font-weight:600;color:#fff;white-space:nowrap}
+.strip .av{position:absolute;top:18px;bottom:8px;width:0;border-left:1.5px dashed #8b909b}
+.strip .avl{position:absolute;bottom:-8px;transform:translateX(-50%);font-size:11px;color:#8b909b;white-space:nowrap}
+.strip .tk{position:absolute;bottom:-8px;font-size:11px;color:#6f737d;transform:translateX(-50%)}
+.cmpline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:22px}
+.cmpline div{background:#16171c;border-radius:10px;padding:10px 12px}
+.cmpline span{display:block;color:#8b909b;font-size:12px}
+.cmpline b{font-size:18px;letter-spacing:-.03em;white-space:nowrap}
+.dash[hidden]{display:none!important}
+@media(max-width:560px){.cmpline{grid-template-columns:1fr}}
+.key{display:flex;gap:14px;font-size:12px;color:#8b909b;margin:-2px 0 4px}
+.key span::before{content:"";display:inline-block;width:14px;height:0;border-top:2.5px solid #3b5bfd;margin-right:6px;vertical-align:middle}
+.key span+span::before{border-top:2px dashed #8b909b}
+.viewtabs{display:flex;gap:4px;padding:12px 12px 0}
+.viewtabs button{min-height:40px;padding:0 16px;border-radius:10px;border:0;background:transparent;color:#8b909b;font:600 14px Inter,"Noto Sans KR",sans-serif;cursor:pointer}
+.viewtabs button[aria-pressed=true]{background:#262830;color:#fff}
+.tscroll{overflow-x:auto;background:#1c1d23;border-radius:12px}
+.tt{width:100%;border-collapse:collapse;font-size:13px;color:#e4e6eb}
+.tt th{color:#8b909b;font-weight:500;text-align:left;padding:10px;border-bottom:1px solid #2a2c34;white-space:nowrap}
+.tt th button{all:unset;cursor:pointer}
+.tt th button:focus-visible{outline:2px solid var(--acc)}
+.tt th[aria-sort] button::after{content:" ↓";color:var(--acc2)}
+.tt th[aria-sort=ascending] button::after{content:" ↑"}
+.tt td{padding:10px;border-bottom:1px solid #23252c;white-space:nowrap}
+.tt tr:last-child td{border-bottom:0}
+.tt td.n,.tt th.n{text-align:right;font-variant-numeric:tabular-nums}
+.tt tr.me td{background:rgba(59,91,253,.12)}
+.tt .ib{display:inline-block;height:6px;border-radius:3px;background:#3b5bfd;vertical-align:middle;margin-left:8px}
+.up{color:#3ddc84}.dn{color:#ff8a8a}
+.tfilter{display:flex;flex-wrap:wrap;gap:6px}
+.tfilter button{min-height:34px;padding:0 12px;border-radius:8px;border:1px solid #30323a;background:transparent;color:#c5c8d0;font:500 13px Inter,"Noto Sans KR",sans-serif;cursor:pointer}
+.tfilter button[aria-pressed=true]{background:#eeeff2;color:#0c0d10;border-color:#eeeff2}
 .goal{background:rgba(59,91,253,.14);border:1px solid rgba(59,91,253,.35);border-radius:12px;padding:12px 14px;font-size:14px}
 .goal b{display:block;color:var(--acc2);font-size:12px;font-weight:600;margin-bottom:2px}
 
@@ -205,9 +241,9 @@ html.anim .rv.in{opacity:1;transform:none}
       <div><b>점수 추이</b><p>주마다 보는 단원평가 점수를 그래프로 쌓습니다.</p></div>
       <div><b>단원별 정답률</b><p>어느 단원이 약한지 정답률로 바로 보입니다.</p></div>
       <div><b>오답 유형</b><p>계산 실수, 개념 부족, 문제 해석, 시간 부족으로 나눠 기록합니다.</p></div>
-      <div><b>수업 기록</b><p>날짜별 진도와 숙제, 다음 수업 목표가 남습니다.</p></div>
+      <div><b>수강생 비교</b><p>학생은 이름 없이 전체 중 내 위치를, 선생님은 수강생 전체를 한 표로 봅니다.</p></div>
     </div>
-    <div class="demo"><div class="dash" data-dash="full"></div></div>
+    <div class="demo"><div class="viewtabs" id="viewTabs" role="group" aria-label="화면 선택"><button type="button" data-v="s" aria-pressed="true">학생 화면</button><button type="button" data-v="t" aria-pressed="false">선생님 화면 · 수강생 비교</button></div><div class="dash" data-dash="full"></div><div class="dash" id="teacher" hidden></div></div>
   </div>
 </div></section>
 
@@ -277,8 +313,8 @@ html.anim .rv.in{opacity:1;transform:none}
 <dialog id="login">
   <form method="dialog" id="loginForm" novalidate style="position:relative">
     <button class="x" type="button" id="closeLogin" aria-label="닫기">×</button>
-    <h3>학생 로그인</h3>
-    <p class="small" style="color:#9a9fa9">계정은 첫 수업 때 발급됩니다. 예시 계정 아이디와 비밀번호는 모두 demo 입니다.</p>
+    <h3>로그인</h3>
+    <p class="small" style="color:#9a9fa9">계정은 첫 수업 때 발급됩니다. 예시 계정: 학생 demo / demo, 선생님 teacher / teacher</p>
     <div><label for="lId">아이디</label><input id="lId" autocomplete="username"></div>
     <div><label for="lPw">비밀번호</label><input id="lPw" type="password" autocomplete="current-password"></div>
     <p class="msg err" id="lMsg" aria-live="polite"></p>
@@ -301,7 +337,24 @@ const S={name:'예시 학생',grade:'중3',
   logs:[['12.02','이차함수 꼭짓점과 축','완전제곱식 변형 20문제'],['11.28','이차함수 그래프 평행이동','오답 6문제 재풀이'],['11.25','이차방정식 활용','단원평가 84점'],['11.21','근의 공식과 판별식','숙제 100% 완료']],
   goal:'이차함수 꼭짓점·축 구하기. 완전제곱식 변형에서 부호 실수 줄이기'};
 
-function lineChart(svg,data){
+const roster=[
+ ['예시 학생','중3',S.scores,92,15,'이차함수'],
+ ['학생 B','중3',[70,72,75,74,78,80,79,82],88,16,'삼각비'],
+ ['학생 C','중2',[58,61,60,64,66,65,70,72],76,14,'일차함수'],
+ ['학생 D','고1',[72,70,74,77,76,80,83,85],96,16,'경우의 수'],
+ ['학생 E','고2',[81,83,80,84,86,85,88,90],98,16,'수열'],
+ ['학생 F','중1',[66,64,69,68,70,73,72,75],90,15,'일차방정식 활용'],
+ ['학생 G','초6',[80,82,85,84,88,90,89,92],100,16,'비와 비율'],
+ ['학생 H','고1',[62,65,63,66,64,68,67,69],70,13,'판별식'],
+ ['학생 I','중3',[74,76,73,78,79,77,81,80],85,16,'인수분해'],
+ ['학생 J','고3',[68,71,73,72,76,78,77,81],92,15,'조건부확률'],
+ ['학생 K','중2',[55,58,62,60,63,67,69,71],80,14,'연립방정식 활용'],
+ ['학생 L','초5',[77,79,78,82,83,85,84,87],95,16,'분수의 나눗셈']
+].map(([name,grade,scores,hw,att,weak],i)=>{const a4=scores.slice(-4).reduce((a,b)=>a+b)/4,p4=scores.slice(0,4).reduce((a,b)=>a+b)/4;return {i,name,grade,scores,hw,att,weak,avg:a4,chg:a4-p4,lvl:grade[0]}});
+const weekAvg=S.scores.map((_,w)=>roster.reduce((a,r)=>a+r.scores[w],0)/roster.length);
+const allAvg=roster.reduce((a,r)=>a+r.avg,0)/roster.length;
+const f1=n=>(Math.round(n*10)/10).toFixed(1);
+function lineChart(svg,data,ref){
   const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
     const L=26,R=10,T=12,B=20,mn=50,mx=100;
     const X=i=>L+i*(W-L-R)/(data.length-1),Y=v=>T+(mx-v)/(mx-mn)*(H-T-B);
@@ -310,24 +363,54 @@ function lineChart(svg,data){
     const area=d+`L${X(data.length-1)} ${H-B}L${L} ${H-B}Z`;
     const lab=data.map((v,i)=>`<text x="${X(i)}" y="${H-4}" text-anchor="middle">${i+1}주</text>`).filter((_,i)=>W>300||i%2===0).join('');
     const last=pts[pts.length-1];
-    svg.innerHTML=`<defs><linearGradient id="ga${svg.dataset.k}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3b5bfd" stop-opacity=".45"/><stop offset="1" stop-color="#3b5bfd" stop-opacity="0"/></linearGradient></defs><style>text{font:11px Inter,sans-serif;fill:#6f737d}</style>${g}<path d="${area}" fill="url(#ga${svg.dataset.k})"/><path d="${d}" fill="none" stroke="#3b5bfd" stroke-width="2.5" stroke-linejoin="round"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.5" fill="#9fb2ff"/>`).join('')}<circle cx="${last[0]}" cy="${last[1]}" r="5" fill="#fff" stroke="#3b5bfd" stroke-width="2.5"/><text x="${last[0]-8}" y="${last[1]-10}" text-anchor="end" style="font:600 13px Inter;fill:#fff">${data[data.length-1]}점</text>`;};
+    const rd=ref?ref.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(''):'';
+    svg.innerHTML=`<defs><linearGradient id="ga${svg.dataset.k}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3b5bfd" stop-opacity=".45"/><stop offset="1" stop-color="#3b5bfd" stop-opacity="0"/></linearGradient></defs><style>text{font:11px Inter,sans-serif;fill:#6f737d}</style>${g}<path d="${area}" fill="url(#ga${svg.dataset.k})"/>${rd?`<path d="${rd}" fill="none" stroke="#8b909b" stroke-width="2" stroke-dasharray="5 5"/>`:''}<path d="${d}" fill="none" stroke="#3b5bfd" stroke-width="2.5" stroke-linejoin="round"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.5" fill="#9fb2ff"/>`).join('')}<circle cx="${last[0]}" cy="${last[1]}" r="5" fill="#fff" stroke="#3b5bfd" stroke-width="2.5"/><text x="${last[0]-8}" y="${last[1]-10}" text-anchor="end" style="font:600 13px Inter;fill:#fff">${data[data.length-1]}점</text>`;};
   const ro=new ResizeObserver(draw);ro.observe(svg);
+}
+function cmpPane(){
+  const me=roster[0],sorted=[...roster].sort((a,b)=>b.avg-a.avg),rank=sorted.indexOf(me)+1,n=roster.length;
+  const gr=[...roster].sort((a,b)=>b.chg-a.chg).indexOf(me)+1;
+  const P=v=>((v-50)/50*100).toFixed(2)+'%';
+  const ticks=[50,60,70,80,90,100].map(v=>`<span class="tk" style="left:${P(v)}">${v}</span>`).join('');
+  return `<div class="pane"><h4>수강생 비교 <span style="color:#6f737d;font-weight:400">· 최근 4주 평균, 이름은 표시되지 않습니다</span></h4>
+  <div class="strip"><div class="ax"></div>${roster.map(r=>`<i class="${r===me?'me':''}" style="left:${P(r.avg)}"></i>`).join('')}<span class="ml" style="left:${P(me.avg)}">나 ${f1(me.avg)}</span><span class="av" style="left:${P(allAvg)}"></span>${ticks}</div>
+  <div class="cmpline"><div><span>점수 순위</span><b>${n}명 중 ${rank}위 · 상위 ${Math.round(rank/n*100)}%</b></div><div><span>수강생 평균 대비</span><b class="${me.avg>=allAvg?'up':'dn'}">${me.avg>=allAvg?'+':''}${f1(me.avg-allAvg)}점</b></div><div><span>4주 상승폭</span><b>+${f1(me.chg)}점 · ${gr}위</b></div><div><span>숙제 완료</span><b>${me.hw}% · 평균 ${Math.round(roster.reduce((a,r)=>a+r.hw,0)/n)}%</b></div></div></div>`;
+}
+function renderTeacher(el){
+  let key='avg',dir=-1,lv='전체';
+  const lvls=['전체','초등','중등','고등'],map={초등:'초',중등:'중',고등:'고'};
+  const cols=[['name','학생'],['grade','학년'],['avg','최근 4주 평균','n'],['chg','4주 변화','n'],['trend','추이'],['att','출석','n'],['hw','숙제','n'],['weak','약한 단원']];
+  const spark=sc=>{const W=84,H=24,mn=Math.min(...sc),mx=Math.max(...sc);return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="vertical-align:middle"><path d="${sc.map((v,i)=>(i?'L':'M')+(i*W/(sc.length-1)).toFixed(1)+' '+(H-2-(v-mn)/(mx-mn||1)*(H-4)).toFixed(1)).join('')}" fill="none" stroke="#9fb2ff" stroke-width="1.6"/></svg>`};
+  const draw=()=>{
+    const rows=roster.filter(r=>lv==='전체'||r.lvl===map[lv]).sort((a,b)=>{const x=a[key],y=b[key];return (typeof x==='string'?x.localeCompare(y):x-y)*dir});
+    const n=rows.length,avg=n?rows.reduce((a,r)=>a+r.avg,0)/n:0,chg=n?rows.reduce((a,r)=>a+r.chg,0)/n:0,hw=n?rows.reduce((a,r)=>a+r.hw,0)/n:0;
+    el.innerHTML=`<div class="top"><div class="who"><b>수강생 비교</b><span>선생님 화면 · 최근 8주</span></div><div class="tfilter" role="group" aria-label="학교급">${lvls.map(x=>`<button type="button" data-l="${x}" aria-pressed="${x===lv}">${x}</button>`).join('')}</div></div>
+    <div class="kpis"><div class="kpi"><span>수강생</span><b>${n}명</b></div><div class="kpi"><span>평균 점수</span><b>${f1(avg)}점</b></div><div class="kpi"><span>4주 변화 평균</span><b class="up">+${f1(chg)}</b></div><div class="kpi"><span>숙제 완료 평균</span><b>${Math.round(hw)}%</b></div></div>
+    <div class="tscroll"><table class="tt"><thead><tr>${cols.map(([k,l,c])=>`<th class="${c||''}"${k===key?` aria-sort="${dir<0?'descending':'ascending'}"`:''}>${k==='trend'?l:`<button type="button" data-k="${k}">${l}</button>`}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr class="${r.i===0?'me':''}"><td>${r.name}</td><td>${r.grade}</td><td class="n">${f1(r.avg)}<span class="ib" style="width:${Math.max(4,(r.avg-50)*1.2)}px"></span></td><td class="n ${r.chg>=0?'up':'dn'}">${r.chg>=0?'+':''}${f1(r.chg)}</td><td>${spark(r.scores)}</td><td class="n">${r.att}/16</td><td class="n">${r.hw}%</td><td>${r.weak}</td></tr>`).join('')}</tbody></table></div>
+    <p style="color:#8b909b;font-size:12px;margin:0">열 이름을 누르면 정렬됩니다. 파란 줄은 위 학생 화면의 예시 학생입니다.</p>`;
+  };
+  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.l){lv=b.dataset.l;draw()}else if(b.dataset.k){if(key===b.dataset.k)dir=-dir;else{key=b.dataset.k;dir=['name','grade','weak'].includes(key)?1:-1}draw()}});
+  draw();
 }
 function renderDash(el,mode,data){
   const full=mode==='full',k=Math.random().toString(36).slice(2,7);
   const avg=data.scores.slice(-4).reduce((a,b)=>a+b)/4,prev=data.scores.slice(-8,-4).reduce((a,b)=>a+b)/4;
   el.innerHTML=`<div class="top"><div class="who"><b>${data.name}</b><span>${data.grade} · 화 · 목 19:00</span></div><span class="tag">최근 4주</span></div>
   <div class="kpis"><div class="kpi"><span>단원평가 평균</span><b>${avg.toFixed(1)}점</b><em>+${(avg-prev).toFixed(1)}</em></div><div class="kpi"><span>출석</span><b>15/16</b></div><div class="kpi"><span>숙제 완료</span><b>92%</b></div><div class="kpi"><span>오답 재풀이</span><b>78%</b></div></div>
-  <div class="panes"><div class="pane"><h4>점수 추이</h4><div class="chart"><svg data-k="${k}"></svg></div></div>
+  <div class="panes"><div class="pane"><h4>점수 추이</h4>${full?'<div class="key"><span>나</span><span>수강생 평균</span></div>':''}<div class="chart"><svg data-k="${k}"></svg></div></div>
   <div class="pane"><h4>단원별 정답률</h4><div class="bars">${data.units.map(([n,v])=>`<div class="brow"><span>${n}</span><div class="t"><i class="${v<70?'lo':''}" style="width:0" data-w="${v}"></i></div><b>${v}%</b></div>`).join('')}</div></div></div>
   ${full?`<div class="panes"><div class="pane"><h4>오답 유형</h4><div class="stack">${data.types.map(([n,v,c])=>`<i style="width:${v}%;background:${c}"></i>`).join('')}</div><div class="legend">${data.types.map(([n,v,c])=>`<span style="--c:${c}">${n} ${v}%</span>`).join('')}</div></div>
   <div class="pane"><h4>수업 기록</h4><div class="logs">${data.logs.map(([d,t,m])=>`<div><time>${d}</time><span>${t}<br><span style="color:#8b909b">${m}</span></span></div>`).join('')}</div></div></div>
+  ${cmpPane()}
   <div class="goal"><b>다음 수업 목표</b>${data.goal}</div>`:''}`;
-  lineChart(el.querySelector('svg'),data.scores);
+  lineChart(el.querySelector('svg'),data.scores,full?weekAvg:null);
   const fillBars=()=>el.querySelectorAll('.t i').forEach(i=>i.style.width=i.dataset.w+'%');
   if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){fillBars();io.disconnect()}});io.observe(el)}else fillBars();
 }
 document.querySelectorAll('[data-dash]').forEach(el=>renderDash(el,el.dataset.dash,S));
+renderTeacher($('teacher'));
+const setView=v=>{for(const b of $('viewTabs').children)b.setAttribute('aria-pressed',b.dataset.v===v);document.querySelector('.demo [data-dash]').hidden=v!=='s';$('teacher').hidden=v!=='t'};
+$('viewTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setView(b.dataset.v)});
 
 /* 과정 */
 const grades=[
@@ -393,7 +476,8 @@ $('openLogin').addEventListener('click',open);$('openLogin2').addEventListener('
 $('closeLogin').addEventListener('click',()=>dlg.close());
 $('loginForm').addEventListener('submit',e=>{
   e.preventDefault();
-  if($('lId').value.trim()==='demo'&&$('lPw').value==='demo'){dlg.close();location.hash='analysis';document.getElementById('analysis').scrollIntoView();return}
+  const id=$('lId').value.trim(),pw=$('lPw').value;
+  if((id==='demo'&&pw==='demo')||(id==='teacher'&&pw==='teacher')){dlg.close();setView(id==='teacher'?'t':'s');document.querySelector('.demo').scrollIntoView({block:'start'});return}
   $('lMsg').textContent='등록된 계정이 아닙니다. 계정은 첫 수업 때 발급됩니다.';
 });
 
