@@ -10,8 +10,8 @@
 <style>
 /* VOICE 정갈하고 담백한 개인 수학 과외 안내. 꾸밈 문구 없음
    IDEA 잘 정리된 수학 교재의 한 페이지: 가는 선, 넓은 여백, 정확한 그래프
-   PICTURE 장식 없음. 수업 안내 표와 풀이 예시가 내용 그 자체
-   COLOUR 흰 바탕, 검정 글씨, 회색 선, 파랑 #2f5bff는 풀이 그래프에만
+   PICTURE 첫 화면 파란 판 위의 기하 작도(원, 지름, 내접 직각삼각형, 컴퍼스 호)
+   COLOUR 흰 바탕, 검정 글씨, 회색 선, 파랑 #2f5bff 넓은 면 하나, 노랑 #ffd23f 한 점
    TYPE Inter + Noto Sans KR, 수식만 STIX 이탤릭
    LAYOUT 모든 섹션 왼쪽 제목, 오른쪽 내용의 같은 2단 / 폰: 1단 */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#111111,#ededee);--soft:light-dark(#6b6f76,#9a9ea6);--line:light-dark(#e6e7ea,#26282c);--sub:light-dark(#f6f7f8,#17181b);--acc:light-dark(#2f5bff,#7b96ff)}
@@ -48,11 +48,17 @@ header nav a:hover{color:var(--ink)}
 .hero .facts{display:flex;flex-wrap:wrap;gap:6px 20px;margin:16px 0 28px;color:var(--soft)}
 .hero .facts span{white-space:nowrap}
 .hero .cta{display:flex;flex-wrap:wrap;gap:8px}
-.info{margin:0;border-top:1px solid var(--line)}
-.info div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:4px 24px;padding:18px 0;border-bottom:1px solid var(--line)}
-.info dt{color:var(--soft)}
-.info dd{margin:0;font-weight:500}
-.info dd span{display:block;font-weight:400;color:var(--soft);font-size:15px}
+.hero .sec{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.art{position:relative;aspect-ratio:5/4;border-radius:24px;overflow:hidden;background:#2f5bff}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.art text{font:italic 500 22px "STIX Two Text",serif;fill:#fff}
+.info{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:48px 0 0;border-top:1px solid var(--line)}
+.info div{padding:22px 24px 0 0}
+.info div+div{padding-left:24px;border-left:1px solid var(--line)}
+.info dt{color:var(--soft);font-size:14px}
+.info dd{margin:6px 0 0;font-size:clamp(19px,2vw,24px);font-weight:700;letter-spacing:-.03em;line-height:1.3}
+.info dd span{display:block;font-weight:400;color:var(--soft);font-size:14px;letter-spacing:0;margin-top:4px}
+@media(prefers-reduced-motion:no-preference){.draw{stroke-dasharray:1200;stroke-dashoffset:1200;animation:dr 1.8s ease-out forwards}.draw.d2{animation-delay:.5s}.draw.d3{animation-delay:.9s}.pop{opacity:0;animation:po .5s 1.6s forwards}@keyframes dr{to{stroke-dashoffset:0}}@keyframes po{to{opacity:1}}}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button{min-width:44px;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 15px Inter,"Noto Sans KR",sans-serif;cursor:pointer;white-space:nowrap}
 .seg button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
@@ -72,10 +78,19 @@ header nav a:hover{color:var(--ink)}
 .sol s{text-decoration-color:var(--soft);text-decoration-thickness:1.5px}
 #mini{display:block;width:100%;height:auto}
 .note{margin-top:auto;font-size:15px;color:var(--soft);border-top:1px solid var(--line);padding-top:14px}
-.steps{list-style:none;margin:32px 0 0;padding:0;border-top:1px solid var(--line)}
-.steps li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:6px 48px;padding:18px 0;border-bottom:1px solid var(--line)}
-.steps li span{color:var(--soft)}
+.steps{list-style:none;margin:0 0 40px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:st}
+.steps li{counter-increment:st;background:var(--sub);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:6px}
+.steps li::before{content:counter(st);width:32px;height:32px;border-radius:50%;background:var(--acc);color:#fff;font:600 14px Inter,sans-serif;display:grid;place-items:center;margin-bottom:14px}
+.steps li span{color:var(--soft);font-size:15px}
 .feehead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.plan{border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;gap:2px}
+.plan .g{font-weight:600}
+.plan .amt{font-size:clamp(30px,3.4vw,40px);font-weight:700;letter-spacing:-.04em;white-space:nowrap;margin:14px 0 2px;font-variant-numeric:tabular-nums}
+.plan .amt small{font-size:15px;font-weight:500;color:var(--soft);letter-spacing:0;margin-left:6px}
+.plan .per{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+.plan .bar{height:6px;border-radius:3px;background:var(--line);margin-top:16px;overflow:hidden}
+.plan .bar i{display:block;height:100%;background:var(--acc);border-radius:3px}
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:16px}
 th,td{padding:16px 12px;border-bottom:1px solid var(--line);text-align:left}
@@ -106,8 +121,8 @@ form .btn{justify-self:start}
 #done.on{display:block}
 #done pre{white-space:pre-wrap;font:15px/1.7 Inter,"Noto Sans KR",sans-serif;margin:8px 0 14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:28px;font-size:14px;color:var(--soft)}
-@media(max-width:860px){.cmp,.sec,.apply .grid{grid-template-columns:minmax(0,1fr)}.cmp>div+div{border-left:0;border-top:1px solid var(--line)}}
-@media(max-width:640px){header nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}header nav a{flex:none}.steps li{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}.units{columns:1}.grades>div,.cmp>div{padding:22px}.grades>div+div{grid-template-columns:minmax(0,1fr)}.info div{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.info{grid-template-columns:repeat(2,minmax(0,1fr))}.info div:nth-child(3){padding-left:0;border-left:0}.info div:nth-child(n+3){padding-top:22px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.cmp,.sec,.hero .sec,.apply .grid{grid-template-columns:minmax(0,1fr)}.cmp>div+div{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:640px){header nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}header nav a{flex:none}.steps,.plans{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}.units{columns:1}.grades>div,.cmp>div{padding:22px}.grades>div+div{grid-template-columns:minmax(0,1fr)}.info div{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -120,15 +135,31 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 <div class="hero" id="top"><div class="wrap sec">
   <div>
     <h1>수학 과외</h1>
-    <div class="facts"><span>초5 – 고3</span><span>1:1 수업</span><span>방문 또는 화상</span></div>
+    <p class="soft" style="margin:16px 0 28px;font-size:18px">초등 5학년부터 고등 3학년까지 1:1 수학 수업.<br>평일 14:00–22:00 상담 010-1234-5678</p>
     <div class="cta"><a class="btn" href="#apply">상담 신청</a><a class="btn line" href="#fee">수업료</a></div>
   </div>
+  <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 600 480" preserveAspectRatio="xMidYMid slice">
+      <defs><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#fff" opacity=".22"/></pattern></defs>
+      <rect width="600" height="480" fill="url(#dots)"/>
+      <path d="M140 250 A160 160 0 0 0 460 250 Z" fill="#244be0"/>
+      <circle class="draw" cx="300" cy="250" r="160" fill="none" stroke="#fff" stroke-width="2"/>
+      <path class="draw d2" d="M140 250 L460 250 L380 111.4 Z" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+      <path class="draw d3" d="M140 250 A80 80 0 0 1 220 170 M460 250 A90 90 0 0 0 400 165" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 6" opacity=".7"/>
+      <path d="M367.9 118.4 L374.9 130.5 L387 123.5" fill="none" stroke="#fff" stroke-width="2"/>
+      <path d="M180 250 A40 40 0 0 0 175 231" fill="none" stroke="#ffd23f" stroke-width="3"/>
+      <line x1="300" y1="250" x2="380" y2="111.4" stroke="#fff" stroke-width="1.5" stroke-dasharray="2 6" opacity=".8"/>
+      <g class="pop"><circle cx="380" cy="111.4" r="9" fill="#ffd23f"/><circle cx="140" cy="250" r="5" fill="#fff"/><circle cx="460" cy="250" r="5" fill="#fff"/><circle cx="300" cy="250" r="5" fill="#fff"/>
+      <text x="112" y="258">A</text><text x="472" y="258">B</text><text x="390" y="98">C</text><text x="292" y="280">O</text></g>
+    </svg>
+  </div>
+</div>
+<div class="wrap">
   <dl class="info">
-    <div><dt>대상</dt><dd>초등 5학년 – 고등 3학년<span>내신 대비와 수능 대비</span></dd></div>
-    <div><dt>수업</dt><dd>1:1, 주 1회 180분 또는 주 2회 90분<span>요일과 시간은 상담 후 정합니다</span></dd></div>
-    <div><dt>장소</dt><dd>학생 자택 방문 또는 화상 수업</dd></div>
-    <div><dt>첫 상담</dt><dd>무료<span>전화 상담과 첫 진단 수업</span></dd></div>
-    <div><dt>연락처</dt><dd>010-1234-5678<span>평일 14:00–22:00</span></dd></div>
+    <div><dt>대상</dt><dd>초5 – 고3<span>내신과 수능 대비</span></dd></div>
+    <div><dt>수업</dt><dd>1:1<span>주 1회 또는 주 2회</span></dd></div>
+    <div><dt>장소</dt><dd>방문 · 화상<span>학생 자택 또는 온라인</span></dd></div>
+    <div><dt>첫 상담</dt><dd>무료<span>전화 상담과 진단 수업</span></dd></div>
   </dl>
 </div></div>
 
@@ -147,7 +178,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 <section id="way"><div class="wrap sec">
   <div class="sh"><h2>수업 방식</h2><p class="soft">상담부터 시험 후 피드백까지의 진행 순서와, 실제 수업에서 오답을 다루는 예시입니다.</p></div>
   <div>
-  <ol class="steps" style="margin:0 0 32px;border-top:1px solid var(--line)">
+  <ol class="steps">
     <li><h3>상담</h3><span>최근 시험 점수, 사용 중인 교재, 학원 여부를 확인하고 수업 횟수를 정합니다.</span></li>
     <li><h3>진단</h3><span>첫 수업에서 현재 학년과 이전 학년 범위를 30분 동안 풀고 결과를 공유합니다.</span></li>
     <li><h3>수업</h3><span>개념 설명 후 학생이 직접 풀고, 풀이 과정을 말로 설명하게 합니다.</span></li>
@@ -173,13 +204,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 </div></section>
 
 <section id="fee"><div class="wrap sec">
-  <div class="sh"><h2>수업료</h2><p class="soft">1:1 수업, 4주 기준입니다. 주 1회 180분과 주 2회 90분은 수업 시간이 같아 금액도 같습니다. 교재비는 별도입니다.</p></div>
+  <div class="sh"><h2>수업료</h2><p class="soft">1:1 수업, 4주 기준입니다. 주 1회 180분과 주 2회 90분은 수업 시간이 같아 금액도 같고, 주 2회 180분은 시간이 두 배입니다. 교재비는 별도입니다.</p></div>
   <div>
   <div class="feehead"><div class="seg" id="feeTabs" role="group" aria-label="수업 횟수"></div></div>
-  <div class="scroll"><table>
-    <thead><tr><th>학년</th><th class="n">4주 수업료</th><th class="n">1회</th><th class="n">4주 수업 시간</th></tr></thead>
-    <tbody id="feeRows"></tbody>
-  </table></div>
+  <div class="plans" id="plans"></div>
   </div>
 </div></section>
 
@@ -258,10 +286,11 @@ seg('tabs',grades.map(g=>g[0]),4,showGrade);showGrade(4);
 }
 
 /* 수업료 */
-const opts=['주 1회 180분','주 2회 90분'];
-const fees=[['초5 – 초6',200000],['중1 – 중3',250000],['고1',280000],['고2 – 고3',300000]];
+const opts=['주 1회 180분','주 2회 90분','주 2회 180분'];
+const fees=[['초5 – 초6',200000,380000],['중1 – 중3',250000,480000],['고1',280000,540000],['고2 – 고3',300000,580000]];
 const won=n=>n.toLocaleString('ko-KR')+'원';
-const showFee=i=>{const n=[4,8][i],m=[180,90][i];$('feeRows').innerHTML=fees.map(([g,v])=>`<tr><th>${g}</th><td class="n">${won(v)}</td><td class="n">${won(Math.round(v/n/100)*100)}</td><td class="n">${m}분 × ${n}회</td></tr>`).join('')};
+const showFee=i=>{const n=[4,8,8][i],m=[180,90,180][i],k=i===2?2:1,hrs=n*m/60,max=fees[3][2];
+  $('plans').innerHTML=fees.map(([g,...v])=>{const t=v[k-1];return `<div class="plan"><span class="g">${g}</span><span class="amt">${won(t)}<small>/ 4주</small></span><span class="per">${m}분 × ${n}회 · 총 ${hrs}시간</span><span class="per">1회 ${won(Math.round(t/n/100)*100)} · 시간당 ${won(Math.round(t/hrs/100)*100)}</span><div class="bar"><i style="width:${(t/max*100).toFixed(1)}%"></i></div></div>`}).join('')};
 seg('feeTabs',opts,0,showFee);showFee(0);
 
 /* 문의 */
