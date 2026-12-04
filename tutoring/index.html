@@ -3,242 +3,331 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>수학 과외</title>
+<title>온라인 수학 과외</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&family=STIX+Two+Text:ital,wght@1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE 짧고 단단한 개인 수학 과외 안내
-   IDEA 큰 활자 포스터: 글자와 숫자 자체가 시각 요소
-   PICTURE 첫 화면 전체를 채우는 검은 판 위의 거대한 '수학 과외'
-   COLOUR 검정 판, 흰 바탕, 검정 글씨, 회색 선. 파랑은 풀이 그래프에만
-   TYPE Inter + Noto Sans KR 800, 아주 큰 크기와 좁은 자간
-   LAYOUT 첫 화면 한 장, 이후 왼쪽 제목 오른쪽 내용 2단 / 폰: 1단 */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#111111,#ededee);--soft:light-dark(#6b6f76,#9a9ea6);--line:light-dark(#e6e7ea,#26282c);--sub:light-dark(#f6f7f8,#17181b);--acc:light-dark(#2f5bff,#7b96ff)}
+/* VOICE 단단하고 정확한 온라인 1:1 수학 과외. 홍보 문구 없이 사실만
+   IDEA 학생 학습 분석 앱: 사이트 자체가 그 앱의 소개이자 입구
+   PICTURE 첫 화면 오른쪽, 실제 데이터 모양의 분석 대시보드 화면(점수 추이, 단원별 정답률)
+   COLOUR 먹색 #0c0d10 넓은 판, 흰 바탕, 전기 파랑 #3b5bfd 하나, 연파랑 #9fb2ff 보조
+   TYPE Inter + Noto Sans KR 800 큰 제목, 좁은 자간
+   LAYOUT 첫 화면 제목 왼쪽, 대시보드 오른쪽 / 이후 왼쪽 제목 오른쪽 내용 / 폰: 제목, 화면, 버튼 순 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1013);--ink:light-dark(#0c0d10,#eeeff2);--soft:light-dark(#646a75,#9a9fa9);--line:light-dark(#e7e8ec,#24262c);--sub:light-dark(#f5f6f8,#15161a);--acc:#3b5bfd;--acc2:#9fb2ff;--dk:#0c0d10;--dk2:#16171c;--dkl:#262830}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:68px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Inter,"Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.03em;line-height:1.2}
-h1{font-size:clamp(36px,5vw,56px)}
-h2{font-size:clamp(34px,5vw,64px);letter-spacing:-.05em;line-height:1}
-h3{font-size:17px;letter-spacing:-.01em}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.045em;line-height:1.08}
+h1{font-size:clamp(44px,6.4vw,88px)}
+h2{font-size:clamp(34px,4.6vw,60px)}
+h3{font-size:19px;letter-spacing:-.02em;font-weight:700;line-height:1.35}
 p{margin:0;max-width:62ch}
 .soft{color:var(--soft)}
 .small{font-size:13px;color:var(--soft)}
-.m{font-family:"STIX Two Text",serif;font-style:italic;white-space:nowrap}
-.wrap{max-width:1120px;margin:0 auto;padding-inline:max(5vw,16px)}
-section{padding-block:clamp(56px,7vw,96px);border-top:1px solid var(--line)}
-.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:20px 56px;align-items:start}
-.sec>.sh{display:grid;gap:12px}
-@media(min-width:861px){.sec>.sh{position:sticky;top:96px}}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:10px;font:600 15px Inter,"Noto Sans KR",sans-serif;text-decoration:none;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
-.btn.line{background:transparent;color:var(--ink);border-color:var(--line)}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:max(5vw,16px)}
+section{padding-block:clamp(72px,9vw,128px);border-top:1px solid var(--line);position:relative;z-index:1;background:var(--bg)}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:24px 64px;align-items:start}
+.sec>.sh{display:grid;gap:14px}
+@media(min-width:861px){.sec>.sh{position:sticky;top:100px}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font:600 15px Inter,"Noto Sans KR",sans-serif;text-decoration:none;border:1px solid transparent;background:var(--ink);color:var(--bg);cursor:pointer;white-space:nowrap}
+.btn.acc{background:var(--acc);color:#fff}
+.btn.line{background:transparent;color:inherit;border-color:currentColor}
+.btn.sm{min-height:38px;padding:0 14px;font-size:14px;border-radius:10px}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-header{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;min-height:60px}
-.logo{font-weight:700;font-size:17px;letter-spacing:-.02em;text-decoration:none;margin-right:auto}
-header nav{display:flex;flex-wrap:wrap;gap:4px 24px;font-size:15px;color:var(--soft)}
+header{position:sticky;top:0;z-index:20;background:rgba(12,13,16,.97);backdrop-filter:blur(14px);color:#eeeff2;border-bottom:1px solid var(--dkl)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px;min-height:62px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.03em;text-decoration:none;margin-right:auto}
+.logo i{width:24px;height:24px;border-radius:7px;background:var(--acc);display:grid;place-items:center;font:800 13px Inter;font-style:normal;color:#fff}
+header nav{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px;color:#a3a7b1}
 header nav a{text-decoration:none;padding:8px 0}
-header nav a:hover{color:var(--ink)}
+header nav a:hover{color:#fff}
+header .acts{display:flex;gap:8px}
+header .btn.line{color:#eeeff2;border-color:#3a3d46}
+header .btn:not(.line){background:#fff;color:var(--dk)}
 
+.hero{background:var(--dk);color:#eeeff2;position:sticky;top:62px;z-index:0;padding-block:clamp(48px,7vw,104px) clamp(56px,7vw,96px);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:70vw;height:70vw;max-width:900px;max-height:900px;background:radial-gradient(closest-side,rgba(59,91,253,.32),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px 56px;align-items:center}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--acc2);margin-bottom:22px}
+.hero .kicker i{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 4px rgba(61,220,132,.18)}
+.hero .lead{color:#a3a7b1;font-size:18px;margin:24px 0 32px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px}
+.hero .cta .btn.line{color:#eeeff2;border-color:#3a3d46}
+.hero .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px;padding-top:22px;border-top:1px solid var(--dkl)}
+.hero .facts b{display:block;font-size:clamp(20px,2.2vw,26px);letter-spacing:-.03em;white-space:nowrap}
+.hero .facts span{font-size:13px;color:#8b909b}
+.stage{perspective:1600px}
+.win{background:var(--dk2);border:1px solid var(--dkl);border-radius:20px;box-shadow:0 40px 120px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.03) inset;overflow:hidden;transform-origin:50% 100%;will-change:transform}
+.win .bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--dkl);font-size:13px;color:#8b909b}
+.win .bar i{width:10px;height:10px;border-radius:50%;background:#2c2f37}
+.win .bar span{margin-left:10px}
 
-.hero{background:#0d0d0e;color:#f4f4f5;min-height:min(calc(100svh - 61px),660px);display:flex;flex-direction:column;justify-content:space-between;padding-block:clamp(28px,5vw,64px)}
-.hero h1{font-size:clamp(64px,21.4vw,282px);font-weight:800;letter-spacing:-.065em;line-height:1;margin-left:-.04em;white-space:nowrap}
-.hero .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:20px 32px;align-items:end;border-top:1px solid #2a2a2d;padding-top:24px;margin-top:40px}
-.hero dt{color:#8b8b92;font-size:14px}
-.hero dd{margin:4px 0 0;font-size:clamp(20px,2.2vw,28px);font-weight:700;letter-spacing:-.035em;white-space:nowrap}
-.hero .btn{background:#f4f4f5;color:#0d0d0e;border-color:#f4f4f5;min-height:54px;padding:0 28px;font-size:16px}
+/* 대시보드 */
+.dash{display:grid;gap:12px;padding:16px;color:#eeeff2;font-size:14px}
+.dash .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.dash .who b{font-size:17px;letter-spacing:-.02em}
+.dash .who span{color:#8b909b;margin-left:8px}
+.tag{font-size:12px;color:var(--acc2);background:rgba(59,91,253,.16);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kpi{background:#1c1d23;border-radius:12px;padding:12px 14px}
+.kpi span{display:block;color:#8b909b;font-size:12px}
+.kpi b{display:block;font-size:clamp(20px,2vw,26px);letter-spacing:-.04em;line-height:1.25;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kpi em{font-style:normal;font-size:12px;color:#3ddc84}
+.panes{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px}
+.pane{background:#1c1d23;border-radius:12px;padding:14px}
+.pane h4{margin:0 0 8px;font-size:13px;font-weight:600;color:#c5c8d0}
+.chart{position:relative;height:150px}
+.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.bars{display:grid;gap:9px}
+.brow span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brow{display:grid;grid-template-columns:6.6em minmax(0,1fr) 2.6em;gap:8px;align-items:center;font-size:12px;color:#c5c8d0}
+.brow .t{height:8px;background:#2a2c34;border-radius:4px;overflow:hidden}
+.brow .t i{display:block;height:100%;border-radius:4px;background:var(--acc);transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.brow .t i.lo{background:#ff6b6b}
+.brow b{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.stack{display:flex;height:12px;border-radius:6px;overflow:hidden;gap:2px;margin:6px 0 10px}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;font-size:12px;color:#c5c8d0}
+.legend span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--c);margin-right:6px}
+.logs{display:grid;gap:0}
+.logs div{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid #2a2c34;font-size:13px}
+.logs div:first-child{border-top:0}
+.logs time{color:#8b909b;font-variant-numeric:tabular-nums}
+.goal{background:rgba(59,91,253,.14);border:1px solid rgba(59,91,253,.35);border-radius:12px;padding:12px 14px;font-size:14px}
+.goal b{display:block;color:var(--acc2);font-size:12px;font-weight:600;margin-bottom:2px}
+
+.band2{overflow:hidden;padding-block:clamp(28px,4vw,52px);position:relative;z-index:1;background:var(--bg)}
+.band2 .ln{white-space:nowrap;font-size:clamp(48px,8.6vw,124px);font-weight:800;letter-spacing:-.055em;line-height:1.1;will-change:transform}
+.band2 .ln.o{color:light-dark(#d9dbe1,#30323a)}
+.band2 .ln span{margin-right:.5em}
+
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.feat div{background:var(--sub);border-radius:18px;padding:26px}
+.feat b{display:block;font-size:clamp(26px,3vw,36px);letter-spacing:-.045em;line-height:1.1;margin-bottom:10px;color:var(--acc)}
+.feat p{color:var(--soft);font-size:15px}
+.demo{margin-top:12px;background:var(--dk);border-radius:22px;padding:6px;overflow:hidden}
+.demo .dash{padding:18px}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
-.seg button{min-width:44px;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 15px Inter,"Noto Sans KR",sans-serif;cursor:pointer;white-space:nowrap}
+.seg button{min-width:44px;min-height:42px;padding:0 15px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 15px Inter,"Noto Sans KR",sans-serif;cursor:pointer;white-space:nowrap}
 .seg button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
-.grades{border:1px solid var(--line);border-radius:16px;margin-top:16px}
+.grades{border:1px solid var(--line);border-radius:18px;margin-top:16px}
 .grades>div{padding:28px}
 .grades>div+div{border-top:1px solid var(--line);display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 20px;padding-block:20px}
-.grades>div+div .label{margin:0;font-size:15px}
-.grades h3{font-size:20px;margin-bottom:14px}
+.grades h3{font-size:22px;margin-bottom:14px}
 .units{list-style:none;margin:0;padding:0;columns:2;column-gap:32px}
-.units li{padding:9px 0;border-bottom:1px solid var(--line);break-inside:avoid;font-size:15px}
-.label{font-size:13px;color:var(--soft);margin-bottom:10px;display:block}
-.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.cmp>div{padding:28px;display:flex;flex-direction:column;gap:14px}
-.cmp>div+div{border-left:1px solid var(--line)}
-.q{font-size:15px;color:var(--soft)}
-.sol{font-family:"STIX Two Text",serif;font-style:italic;font-size:20px;line-height:1.9}
-.sol s{text-decoration-color:var(--soft);text-decoration-thickness:1.5px}
-#mini{display:block;width:100%;height:auto}
-.note{margin-top:auto;font-size:15px;color:var(--soft);border-top:1px solid var(--line);padding-top:14px}
-.steps{list-style:none;margin:0 0 48px;padding:0;counter-reset:st;border-top:1px solid var(--line)}
-.steps li{counter-increment:st;display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,2.2fr);gap:4px 24px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line)}
-.steps li::before{content:counter(st);font-size:40px;font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--soft)}
-.steps li h3{font-size:20px}
+.units li{padding:10px 0;border-bottom:1px solid var(--line);break-inside:avoid;font-size:15px}
+.label{font-size:14px;color:var(--soft)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:st;border-top:1px solid var(--line)}
+.steps li{counter-increment:st;display:grid;grid-template-columns:80px minmax(0,1fr) minmax(0,2.2fr);gap:4px 24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(st);font-size:44px;font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--acc)}
+.steps li h3{font-size:21px}
 .steps li span{color:var(--soft)}
-.feehead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.feehead{margin-bottom:12px}
 .plans{border-top:1px solid var(--line)}
-.plan{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 24px;align-items:end;padding:22px 0;border-bottom:1px solid var(--line)}
-.plan .g{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 24px;align-items:end;padding:24px 0;border-bottom:1px solid var(--line)}
+.plan .g{font-size:21px;font-weight:700;letter-spacing:-.02em}
 .plan .per{grid-column:1;font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
-.plan .amt{grid-column:2;grid-row:1/span 2;font-size:clamp(36px,5.4vw,68px);font-weight:800;letter-spacing:-.055em;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
-.plan .amt small{font-size:15px;font-weight:500;color:var(--soft);letter-spacing:0;margin-left:6px}
-.scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:16px}
-th,td{padding:16px 12px;border-bottom:1px solid var(--line);text-align:left}
-thead th{font-size:13px;font-weight:500;color:var(--soft)}
-th:first-child,td:first-child{padding-left:0}
-th:last-child,td:last-child{padding-right:0}
-td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-tbody th{font-weight:600;white-space:nowrap}
-details{border-bottom:1px solid var(--line);padding:18px 0}
+.plan .amt{grid-column:2;grid-row:1/span 2;font-size:clamp(36px,5.2vw,68px);font-weight:800;letter-spacing:-.055em;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+details{border-bottom:1px solid var(--line);padding:20px 0}
 details:first-child{border-top:1px solid var(--line)}
-summary{font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary{font-weight:600;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--soft);font-weight:400;font-size:20px;line-height:1.2}
+summary::after{content:"+";color:var(--soft);font-weight:400;font-size:22px;line-height:1.1}
 details[open] summary::after{content:"−"}
 details p{margin-top:8px;color:var(--soft)}
-.apply{background:var(--sub)}
-.apply .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 48px}
-.tel{display:block;font-size:22px;font-weight:600;margin-top:16px;white-space:nowrap;font-variant-numeric:tabular-nums}
-form{display:grid;gap:16px}
+section.apply{background:var(--dk);color:#eeeff2;border-top:0}
+.apply .soft,.apply .small,.apply label{color:#9a9fa9}
+.apply .sec>.sh{position:static}
+.tel{display:block;font-size:26px;font-weight:700;letter-spacing:-.03em;margin-top:18px;white-space:nowrap}
+form{display:grid;gap:16px;background:var(--dk2);border:1px solid var(--dkl);border-radius:22px;padding:28px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
-label{display:block;font-size:14px;color:var(--soft);margin-bottom:6px}
-input,select,textarea{width:100%;font:16px Inter,"Noto Sans KR",sans-serif;padding:12px 14px;border:1px solid light-dark(#d4d6da,#34363b);border-radius:10px;background:var(--bg);color:var(--ink)}
-input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:0}
+label{display:block;font-size:14px;margin-bottom:6px}
+input,select,textarea{width:100%;font:16px Inter,"Noto Sans KR",sans-serif;padding:13px 14px;border:1px solid #30323a;border-radius:12px;background:#0f1013;color:#eeeff2;color-scheme:dark}
+input::placeholder,textarea::placeholder{color:#5d616b}
+input:focus,select:focus,textarea:focus{border-color:var(--acc);outline:0;box-shadow:0 0 0 3px rgba(59,91,253,.3)}
 textarea{min-height:96px;resize:vertical}
-form .btn{justify-self:start}
-.err{color:light-dark(#c62828,#ff7b7b);font-size:14px;margin:0}
-#done{display:none;border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--bg)}
-#done.on{display:block}
-#done pre{white-space:pre-wrap;font:15px/1.7 Inter,"Noto Sans KR",sans-serif;margin:8px 0 14px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:28px;font-size:14px;color:var(--soft)}
-@media(max-width:860px){.hero .row{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .row .btn{grid-column:1/-1;justify-self:start}.cmp,.sec,.apply .grid{grid-template-columns:minmax(0,1fr)}.cmp>div+div{border-left:0;border-top:1px solid var(--line)}}
-@media(max-width:640px){header nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}header nav a{flex:none}.steps li{grid-template-columns:48px minmax(0,1fr)}.steps li span{grid-column:2}.steps li::before{font-size:28px}.hero{min-height:0}.two{grid-template-columns:minmax(0,1fr)}.units{columns:1}.grades>div,.cmp>div{padding:22px}.grades>div+div{grid-template-columns:minmax(0,1fr)}}
-/* 스크롤 효과 */
-.hero{position:sticky;top:61px;z-index:0}
-section,.band2,footer{position:relative;z-index:1;background:var(--bg)}
-section.apply{background:var(--sub)}
-.hero h1,.hero .row{will-change:transform,opacity}
-.band2{overflow:hidden;padding-block:clamp(28px,4vw,56px);border-top:1px solid var(--line)}
-.band2 .ln{white-space:nowrap;font-size:clamp(52px,9.5vw,136px);font-weight:800;letter-spacing:-.055em;line-height:1.08;will-change:transform}
-.band2 .ln.o{color:light-dark(#d6d8dd,#34363c)}
-.band2 .ln span{margin-right:.5em}
+form .btn{width:100%;min-height:54px;font-size:16px}
+.msg{font-size:15px;margin:0;min-height:1px}
+.msg.err{color:#ff8a8a}
+.msg.ok{color:#3ddc84}
+#fallback{display:none;border-top:1px solid var(--dkl);padding-top:14px}
+#fallback.on{display:block}
+#fallback pre{white-space:pre-wrap;font:14px/1.7 Inter,"Noto Sans KR",sans-serif;background:#0f1013;padding:14px;border-radius:12px;margin:8px 0 10px}
+footer{position:relative;z-index:1;background:var(--dk);color:#8b909b;border-top:1px solid var(--dkl)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:28px;font-size:14px}
+dialog{border:0;padding:0;border-radius:22px;background:var(--dk2);color:#eeeff2;width:min(420px,calc(100% - 32px));box-shadow:0 30px 100px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(5,6,8,.7);backdrop-filter:blur(4px)}
+dialog form{border:0;background:transparent}
+dialog h3{font-size:24px}
+.x{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:10px;border:0;background:transparent;color:#9a9fa9;font-size:22px;cursor:pointer}
+#report{display:none}
+#report.on{display:block}
 html.anim .rv{opacity:0;transform:translateY(48px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 html.anim .rv.in{opacity:1;transform:none}
-@media(max-width:640px){.hero{position:relative;top:0}}
+@media(max-width:1000px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.hero .wrap,.sec{grid-template-columns:minmax(0,1fr)}.hero{position:relative;top:0}.panes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){header nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}header nav a{flex:none}.feat,.two{grid-template-columns:minmax(0,1fr)}.units{columns:1}.steps li{grid-template-columns:52px minmax(0,1fr)}.steps li span{grid-column:2}.steps li::before{font-size:30px}.grades>div{padding:22px}.grades>div+div{grid-template-columns:minmax(0,1fr)}.hero .facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}form{padding:20px}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <a class="logo" href="#top">수학 과외</a>
-  <nav aria-label="목차"><a href="#course">과정</a><a href="#way">수업 방식</a><a href="#fee">수업료</a><a href="#faq">문의</a></nav>
-  <a class="btn" href="#apply" style="min-height:38px;padding:0 14px;font-size:14px">상담 신청</a>
+  <a class="logo" href="#top"><i>∫</i>온라인 수학 과외</a>
+  <nav aria-label="목차"><a href="#analysis">학습 분석</a><a href="#course">과정</a><a href="#way">수업 방식</a><a href="#fee">수업료</a><a href="#faq">문의</a></nav>
+  <div class="acts"><button class="btn line sm" type="button" id="openLogin">학생 로그인</button><a class="btn sm" href="#apply">상담 신청</a></div>
 </div></header>
 
-<div class="hero" id="top"><div class="wrap" style="width:100%">
-  <h1>수학 과외</h1>
-</div><div class="wrap" style="width:100%">
-  <dl class="row" style="margin-bottom:0">
-    <div><dt>대상</dt><dd>초5 – 고3</dd></div>
-    <div><dt>수업</dt><dd>1:1</dd></div>
-    <div><dt>장소</dt><dd>방문 · 화상</dd></div>
-    <div><dt>상담</dt><dd>010-1234-5678</dd></div>
-    <a class="btn" href="#apply">상담 신청</a>
-  </dl>
+<div class="hero" id="top"><div class="wrap">
+  <div>
+    <span class="kicker"><i></i>온라인 1:1 수학 과외</span>
+    <h1>수업마다<br>분석 리포트</h1>
+    <p class="lead">초5부터 고3까지 화상으로 1:1 수업합니다. 수업이 끝나면 점수, 단원별 정답률, 오답 유형이 학생 계정에 기록됩니다.</p>
+    <div class="cta"><a class="btn acc" href="#apply">상담 신청</a><a class="btn line" href="#analysis">분석 화면 보기</a></div>
+    <div class="facts">
+      <div><b>초5 – 고3</b><span>대상</span></div>
+      <div><b>화상 1:1</b><span>태블릿 필기 공유</span></div>
+      <div><b>주 180분~</b><span>수업 시간</span></div>
+    </div>
+  </div>
+  <div class="stage"><div class="win" id="heroWin">
+    <div class="bar"><i></i><i></i><i></i><span>학생 리포트 · 예시</span></div>
+    <div class="dash" data-dash="mini"></div>
+  </div></div>
 </div></div>
 
-<div class="band2" aria-hidden="true">
-  <div class="ln" id="ln1"></div>
-  <div class="ln o" id="ln2"></div>
-</div>
+<div class="band2" aria-hidden="true"><div class="ln" id="ln1"></div><div class="ln o" id="ln2"></div></div>
+
+<section id="analysis"><div class="wrap sec">
+  <div class="sh"><h2>학습 분석</h2><p class="soft">학생과 학부모가 같은 화면을 봅니다. 아래는 예시 학생의 리포트입니다.</p><div><button class="btn sm" type="button" id="openLogin2" style="margin-top:8px">학생 로그인</button></div></div>
+  <div>
+    <div class="feat">
+      <div><b>점수 추이</b><p>주마다 보는 단원평가 점수를 그래프로 쌓습니다.</p></div>
+      <div><b>단원별 정답률</b><p>어느 단원이 약한지 정답률로 바로 보입니다.</p></div>
+      <div><b>오답 유형</b><p>계산 실수, 개념 부족, 문제 해석, 시간 부족으로 나눠 기록합니다.</p></div>
+      <div><b>수업 기록</b><p>날짜별 진도와 숙제, 다음 수업 목표가 남습니다.</p></div>
+    </div>
+    <div class="demo"><div class="dash" data-dash="full"></div></div>
+  </div>
+</div></section>
 
 <section id="course"><div class="wrap sec">
   <div class="sh"><h2>과정</h2><p class="soft">학교 진도를 기준으로 하고, 이전 학년 내용이 부족하면 함께 복습합니다.</p></div>
   <div>
-  <div class="seg" id="tabs" role="group" aria-label="학년 선택"></div>
-  <div class="grades">
-    <div><h3 id="uTitle"></h3><ul class="units" id="uList"></ul></div>
-    <div><span class="label">자주 틀리는 부분</span><p id="uStuck"></p></div>
-  </div>
-  <p class="small" style="margin-top:14px">고등 과목은 2022 개정 교육과정 기준. 2028학년도 수능 수학 범위는 대수, 미적분Ⅰ, 확률과 통계입니다.</p>
+    <div class="seg" id="tabs" role="group" aria-label="학년 선택"></div>
+    <div class="grades">
+      <div><h3 id="uTitle"></h3><ul class="units" id="uList"></ul></div>
+      <div><span class="label">자주 틀리는 부분</span><p id="uStuck"></p></div>
+    </div>
+    <p class="small" style="margin-top:14px">고등 과목은 2022 개정 교육과정 기준. 2028학년도 수능 수학 범위는 대수, 미적분Ⅰ, 확률과 통계입니다.</p>
   </div>
 </div></section>
 
 <section id="way"><div class="wrap sec">
-  <div class="sh"><h2>수업 방식</h2><p class="soft">상담부터 시험 후 피드백까지의 진행 순서와, 실제 수업에서 오답을 다루는 예시입니다.</p></div>
-  <div>
+  <div class="sh"><h2>수업 방식</h2><p class="soft">화상으로 얼굴과 태블릿 필기 화면을 함께 공유하며 진행합니다.</p></div>
   <ol class="steps">
     <li><h3>상담</h3><span>최근 시험 점수, 사용 중인 교재, 학원 여부를 확인하고 수업 횟수를 정합니다.</span></li>
-    <li><h3>진단</h3><span>첫 수업에서 현재 학년과 이전 학년 범위를 30분 동안 풀고 결과를 공유합니다.</span></li>
+    <li><h3>진단</h3><span>첫 수업에서 현재 학년과 이전 학년 범위를 30분 동안 풀고, 결과를 학생 계정에 기록합니다.</span></li>
     <li><h3>수업</h3><span>개념 설명 후 학생이 직접 풀고, 풀이 과정을 말로 설명하게 합니다.</span></li>
     <li><h3>숙제</h3><span>하루 30~40분 분량입니다. 다음 수업 시작 때 틀린 문제를 다시 풉니다.</span></li>
     <li><h3>시험 대비</h3><span>내신 4주 전부터 학교 프린트와 기출 위주로 진행하고, 시험 전 주에 모의 시험을 봅니다.</span></li>
-    <li><h3>피드백</h3><span>수업마다 진도와 숙제를 문자로 보내고, 시험 후 결과를 정리해 드립니다.</span></li>
+    <li><h3>리포트</h3><span>수업마다 점수와 오답 유형이 기록되고, 학부모님도 같은 화면을 볼 수 있습니다.</span></li>
   </ol>
-  <span class="label">예시: 구간이 주어진 이차함수의 최댓값과 최솟값</span>
-  <div class="cmp">
-    <div>
-      <span class="label">학생 풀이</span>
-      <p class="q"><span class="m">−1 ≤ x ≤ 4</span>에서 <span class="m">y = x² − 4x + 1</span>의 최댓값과 최솟값</p>
-      <div class="sol">y = (x − 2)² − 3<br>최솟값 −3 (x = 2)<br><s>최댓값 1 (x = 4)</s></div>
-      <p class="note">구간의 한쪽 끝만 대입했습니다.</p>
-    </div>
-    <div>
-      <span class="label">수업 풀이</span>
-      <svg id="mini" viewBox="0 0 440 240" role="img" aria-label="구간 −1부터 4까지의 포물선. x가 −1일 때 최댓값 6, x가 2일 때 최솟값 −3"></svg>
-      <p class="note">그래프에 구간을 표시하고 양 끝을 비교합니다. 최댓값 6 (x = −1), 최솟값 −3 (x = 2).</p>
-    </div>
-  </div>
-  </div>
 </div></section>
 
 <section id="fee"><div class="wrap sec">
-  <div class="sh"><h2>수업료</h2><p class="soft">1:1 수업, 4주 기준입니다. 주 1회 180분과 주 2회 90분은 수업 시간이 같아 금액도 같고, 주 2회 180분은 시간이 두 배입니다. 교재비는 별도입니다.</p></div>
+  <div class="sh"><h2>수업료</h2><p class="soft">1:1 화상 수업, 4주 기준입니다. 주 1회 180분과 주 2회 90분은 수업 시간이 같아 금액도 같습니다. 교재비는 별도입니다.</p></div>
   <div>
-  <div class="feehead"><div class="seg" id="feeTabs" role="group" aria-label="수업 횟수"></div></div>
-  <div class="plans" id="plans"></div>
+    <div class="feehead"><div class="seg" id="feeTabs" role="group" aria-label="수업 횟수"></div></div>
+    <div class="plans" id="plans"></div>
   </div>
 </div></section>
 
 <section id="faq"><div class="wrap sec">
-  <div class="sh"><h2>문의</h2><p class="soft">자주 받는 질문입니다. 다른 문의는 전화나 문자로 주세요.</p></div>
+  <div class="sh"><h2>문의</h2><p class="soft">자주 받는 질문입니다.</p></div>
   <div id="faqList"></div>
 </div></section>
 
-<section class="apply" id="apply"><div class="wrap grid">
-  <div>
+<section class="apply" id="apply"><div class="wrap sec">
+  <div class="sh">
     <h2>상담 신청</h2>
-    <p class="soft" style="margin-top:12px">작성한 내용을 문자로 보내 주시면 연락드립니다.</p>
+    <p class="soft">신청서를 보내면 바로 메일로 전달되고, 하루 안에 연락드립니다.</p>
     <span class="tel">010-1234-5678</span>
     <p class="small">평일 14:00–22:00</p>
   </div>
   <form id="form" novalidate>
     <div class="two">
-      <div><label for="fName">학생 이름</label><input id="fName" autocomplete="off"></div>
-      <div><label for="fGrade">학년</label><select id="fGrade"></select></div>
+      <div><label for="fName">학생 이름</label><input id="fName" name="학생 이름" autocomplete="off"></div>
+      <div><label for="fGrade">학년</label><select id="fGrade" name="학년"></select></div>
     </div>
     <div class="two">
-      <div><label for="fPhone">연락처</label><input id="fPhone" inputmode="tel" placeholder="010-0000-0000"></div>
-      <div><label for="fScore">최근 수학 점수 (선택)</label><input id="fScore"></div>
+      <div><label for="fPhone">연락처</label><input id="fPhone" name="연락처" inputmode="tel" placeholder="010-0000-0000"></div>
+      <div><label for="fScore">최근 수학 점수 (선택)</label><input id="fScore" name="최근 점수"></div>
     </div>
-    <div><label for="fTime">가능한 요일과 시간</label><input id="fTime" placeholder="화, 목 19시 이후"></div>
-    <div><label for="fMemo">문의 내용 (선택)</label><textarea id="fMemo"></textarea></div>
-    <p class="err" id="fErr" aria-live="polite"></p>
-    <button class="btn" type="submit">작성 완료</button>
-    <div id="done">
-      <span class="label" style="margin:0">문자로 보낼 내용</span>
-      <pre id="doneText"></pre>
-      <button type="button" class="btn line" id="copy">복사</button>
-    </div>
+    <div><label for="fTime">가능한 요일과 시간</label><input id="fTime" name="가능한 시간" placeholder="화, 목 19시 이후"></div>
+    <div><label for="fMemo">문의 내용 (선택)</label><textarea id="fMemo" name="문의 내용"></textarea></div>
+    <p class="msg" id="fMsg" aria-live="polite"></p>
+    <button class="btn acc" type="submit" id="fBtn">상담 신청 보내기</button>
+    <div id="fallback"><span class="small">전송이 안 되면 아래 내용을 문자로 보내 주세요.</span><pre id="fbText"></pre><button type="button" class="btn line sm" id="copy">복사</button></div>
   </form>
 </div></section>
 
-<footer><div class="wrap"><span>수학 과외</span><span>010-1234-5678 · 연락처와 수업료는 예시입니다</span></div></footer>
+<footer><div class="wrap"><span>온라인 수학 과외</span><span>010-1234-5678 · 연락처와 수업료, 리포트 화면의 학생 데이터는 예시입니다</span></div></footer>
+
+<dialog id="login">
+  <form method="dialog" id="loginForm" novalidate style="position:relative">
+    <button class="x" type="button" id="closeLogin" aria-label="닫기">×</button>
+    <h3>학생 로그인</h3>
+    <p class="small" style="color:#9a9fa9">계정은 첫 수업 때 발급됩니다. 예시 계정 아이디와 비밀번호는 모두 demo 입니다.</p>
+    <div><label for="lId">아이디</label><input id="lId" autocomplete="username"></div>
+    <div><label for="lPw">비밀번호</label><input id="lPw" type="password" autocomplete="current-password"></div>
+    <p class="msg err" id="lMsg" aria-live="polite"></p>
+    <button class="btn acc" type="submit">로그인</button>
+  </form>
+</dialog>
 
 <script>
 {
 const $=id=>document.getElementById(id);
-const fmt=n=>{const r=Math.round(n*100)/100;return (r<0?'−':'')+String(Math.abs(r))};
+const MAIL='kimminseok9730@gmail.com';
+const won=n=>n.toLocaleString('ko-KR')+'원';
 const seg=(el,items,cur,on)=>{$(el).innerHTML=items.map((t,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===cur}">${t}</button>`).join('');$(el).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of $(el).children)x.setAttribute('aria-pressed',x===b);on(+b.dataset.i)})};
+
+/* 예시 학생 데이터 */
+const S={name:'예시 학생',grade:'중3',
+  scores:[64,68,71,70,75,78,80,84],
+  units:[['제곱근과 실수',92],['인수분해',85],['이차방정식',74],['이차함수',61],['삼각비',70]],
+  types:[['계산 실수',38,'#3b5bfd'],['개념 부족',27,'#9fb2ff'],['문제 해석',21,'#ff6b6b'],['시간 부족',14,'#5d616b']],
+  logs:[['12.02','이차함수 꼭짓점과 축','완전제곱식 변형 20문제'],['11.28','이차함수 그래프 평행이동','오답 6문제 재풀이'],['11.25','이차방정식 활용','단원평가 84점'],['11.21','근의 공식과 판별식','숙제 100% 완료']],
+  goal:'이차함수 꼭짓점·축 구하기. 완전제곱식 변형에서 부호 실수 줄이기'};
+
+function lineChart(svg,data){
+  const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+    const L=26,R=10,T=12,B=20,mn=50,mx=100;
+    const X=i=>L+i*(W-L-R)/(data.length-1),Y=v=>T+(mx-v)/(mx-mn)*(H-T-B);
+    let g='';for(const v of [60,80,100])g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#2a2c34"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`;
+    const pts=data.map((v,i)=>[X(i),Y(v)]),d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');
+    const area=d+`L${X(data.length-1)} ${H-B}L${L} ${H-B}Z`;
+    const lab=data.map((v,i)=>`<text x="${X(i)}" y="${H-4}" text-anchor="middle">${i+1}주</text>`).filter((_,i)=>W>300||i%2===0).join('');
+    const last=pts[pts.length-1];
+    svg.innerHTML=`<defs><linearGradient id="ga${svg.dataset.k}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3b5bfd" stop-opacity=".45"/><stop offset="1" stop-color="#3b5bfd" stop-opacity="0"/></linearGradient></defs><style>text{font:11px Inter,sans-serif;fill:#6f737d}</style>${g}<path d="${area}" fill="url(#ga${svg.dataset.k})"/><path d="${d}" fill="none" stroke="#3b5bfd" stroke-width="2.5" stroke-linejoin="round"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.5" fill="#9fb2ff"/>`).join('')}<circle cx="${last[0]}" cy="${last[1]}" r="5" fill="#fff" stroke="#3b5bfd" stroke-width="2.5"/><text x="${last[0]-8}" y="${last[1]-10}" text-anchor="end" style="font:600 13px Inter;fill:#fff">${data[data.length-1]}점</text>`;};
+  const ro=new ResizeObserver(draw);ro.observe(svg);
+}
+function renderDash(el,mode,data){
+  const full=mode==='full',k=Math.random().toString(36).slice(2,7);
+  const avg=data.scores.slice(-4).reduce((a,b)=>a+b)/4,prev=data.scores.slice(-8,-4).reduce((a,b)=>a+b)/4;
+  el.innerHTML=`<div class="top"><div class="who"><b>${data.name}</b><span>${data.grade} · 화 · 목 19:00</span></div><span class="tag">최근 4주</span></div>
+  <div class="kpis"><div class="kpi"><span>단원평가 평균</span><b>${avg.toFixed(1)}점</b><em>+${(avg-prev).toFixed(1)}</em></div><div class="kpi"><span>출석</span><b>15/16</b></div><div class="kpi"><span>숙제 완료</span><b>92%</b></div><div class="kpi"><span>오답 재풀이</span><b>78%</b></div></div>
+  <div class="panes"><div class="pane"><h4>점수 추이</h4><div class="chart"><svg data-k="${k}"></svg></div></div>
+  <div class="pane"><h4>단원별 정답률</h4><div class="bars">${data.units.map(([n,v])=>`<div class="brow"><span>${n}</span><div class="t"><i class="${v<70?'lo':''}" style="width:0" data-w="${v}"></i></div><b>${v}%</b></div>`).join('')}</div></div></div>
+  ${full?`<div class="panes"><div class="pane"><h4>오답 유형</h4><div class="stack">${data.types.map(([n,v,c])=>`<i style="width:${v}%;background:${c}"></i>`).join('')}</div><div class="legend">${data.types.map(([n,v,c])=>`<span style="--c:${c}">${n} ${v}%</span>`).join('')}</div></div>
+  <div class="pane"><h4>수업 기록</h4><div class="logs">${data.logs.map(([d,t,m])=>`<div><time>${d}</time><span>${t}<br><span style="color:#8b909b">${m}</span></span></div>`).join('')}</div></div></div>
+  <div class="goal"><b>다음 수업 목표</b>${data.goal}</div>`:''}`;
+  lineChart(el.querySelector('svg'),data.scores);
+  const fillBars=()=>el.querySelectorAll('.t i').forEach(i=>i.style.width=i.dataset.w+'%');
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){fillBars();io.disconnect()}});io.observe(el)}else fillBars();
+}
+document.querySelectorAll('[data-dash]').forEach(el=>renderDash(el,el.dataset.dash,S));
 
 /* 과정 */
 const grades=[
@@ -255,86 +344,79 @@ const sub=['초등 5학년','초등 6학년','중학교 1학년','중학교 2학
 const showGrade=i=>{const [,u,k]=grades[i];$('uTitle').textContent=sub[i];$('uList').innerHTML=u.map(x=>`<li>${x}</li>`).join('');$('uStuck').textContent=k};
 seg('tabs',grades.map(g=>g[0]),4,showGrade);showGrade(4);
 
-/* 풀이 그래프 */
-{
-  const W=440,H=240,L=24,R=16,T=12,B=28,xa=-2,xb=6,ya=-5,yb=7;
-  const X=x=>L+(x-xa)/(xb-xa)*(W-L-R),Y=y=>T+(yb-y)/(yb-ya)*(H-T-B);
-  const f=x=>x*x-4*x+1;
-  let d='',dd='';for(let x=xa;x<=xb+1e-9;x+=0.05){const y=f(x);if(y>yb+1)continue;d+=(d?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1)}
-  for(let x=-1;x<=4+1e-9;x+=0.05)dd+=(dd?'L':'M')+X(x).toFixed(1)+' '+Y(f(x)).toFixed(1);
-  $('mini').innerHTML=`<style>#mini text{font:13px Inter,"Noto Sans KR",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}#mini .t{fill:var(--soft)}</style>
-  <rect x="${X(-1)}" y="${T}" width="${X(4)-X(-1)}" height="${H-T-B}" fill="var(--acc)" opacity=".07"/>
-  <line x1="${X(-1)}" x2="${X(-1)}" y1="${T}" y2="${H-B}" stroke="var(--acc)" stroke-dasharray="3 4" opacity=".6"/><line x1="${X(4)}" x2="${X(4)}" y1="${T}" y2="${H-B}" stroke="var(--acc)" stroke-dasharray="3 4" opacity=".6"/>
-  <line x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--soft)"/><line x1="${X(0)}" x2="${X(0)}" y1="${T}" y2="${H-B}" stroke="var(--soft)"/>
-  <path d="${d}" fill="none" stroke="var(--soft)" stroke-width="1.5" opacity=".4"/><path d="${dd}" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linecap="round"/>
-  <circle cx="${X(-1)}" cy="${Y(6)}" r="5" fill="var(--acc)"/><text x="${X(-1)+10}" y="${Y(6)+5}">최댓값 6</text>
-  <circle cx="${X(2)}" cy="${Y(-3)}" r="5" fill="var(--ink)"/><text x="${X(2)}" y="${Y(-3)+22}" text-anchor="middle">최솟값 −3</text>
-  <circle cx="${X(4)}" cy="${Y(1)}" r="4.5" fill="var(--bg)" stroke="var(--soft)" stroke-width="1.5"/><text class="t" x="${X(4)+8}" y="${Y(0)+18}">x = 4일 때 1</text>
-  <text class="t" x="${X(-1)}" y="${H-8}" text-anchor="middle">−1</text><text class="t" x="${X(4)}" y="${H-8}" text-anchor="middle">4</text>`;
-}
-
 /* 수업료 */
 const opts=['주 1회 180분','주 2회 90분','주 2회 180분'];
 const fees=[['초5 – 초6',200000,380000],['중1 – 중3',250000,480000],['고1',280000,540000],['고2 – 고3',300000,580000]];
-const won=n=>n.toLocaleString('ko-KR')+'원';
-const showFee=i=>{const n=[4,8,8][i],m=[180,90,180][i],k=i===2?2:1,hrs=n*m/60,max=fees[3][2];
-  $('plans').innerHTML=fees.map(([g,...v])=>{const t=v[k-1];return `<div class="plan"><span class="g">${g}</span><span class="amt" data-v="${t}">${won(t)}</span><span class="per">4주 · ${m}분 × ${n}회 · 1회 ${won(Math.round(t/n/100)*100)}</span></div>`}).join('')};
-const countUp=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(const el of document.querySelectorAll('.plan .amt')){const t=+el.dataset.v,st=performance.now();const step=now=>{const k=Math.min(1,(now-st)/900),e=1-(1-k)**3;el.textContent=won(Math.round(t*e/1000)*1000);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}};
+const showFee=i=>{const n=[4,8,8][i],m=[180,90,180][i],k=i===2?2:1;$('plans').innerHTML=fees.map(([g,...v])=>{const t=v[k-1];return `<div class="plan"><span class="g">${g}</span><span class="amt" data-v="${t}">${won(t)}</span><span class="per">4주 · ${m}분 × ${n}회 · 1회 ${won(Math.round(t/n/100)*100)}</span></div>`}).join('')};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const countUp=()=>{if(reduce)return;for(const el of document.querySelectorAll('.plan .amt')){const t=+el.dataset.v,st=performance.now();const step=now=>{const q=Math.min(1,(now-st)/900),e=1-(1-q)**3;el.textContent=won(Math.round(t*e/1000)*1000);if(q<1)requestAnimationFrame(step)};requestAnimationFrame(step)}};
 let feeSeen=false;
 seg('feeTabs',opts,0,i=>{showFee(i);if(feeSeen)countUp()});showFee(0);
 if('IntersectionObserver' in window){const io2=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){feeSeen=true;io2.disconnect();countUp()}},{threshold:.3});io2.observe($('plans'))}
 
 /* 문의 */
-const faq=[['첫 수업도 수업료가 있나요?','전화 상담과 첫 진단 수업은 무료입니다.'],['학원과 같이 다녀도 되나요?','가능합니다. 학원 진도를 알려 주시면 겹치지 않게 진행합니다.'],['방문 수업과 화상 수업은 어떻게 다른가요?','방문은 학생 집에서, 화상은 태블릿 필기 화면을 공유하며 진행합니다. 수업 내용은 같습니다.'],['수업을 빠지면 어떻게 하나요?','하루 전까지 알려 주시면 같은 주 안에 보강합니다.'],['수업료는 언제 내나요?','4주 단위로 첫 수업 전에 냅니다.']];
+const faq=[['첫 수업도 수업료가 있나요?','전화 상담과 첫 진단 수업은 무료입니다.'],['화상 수업은 무엇으로 하나요?','Zoom으로 얼굴과 태블릿 필기 화면을 함께 공유합니다. 학생은 노트북이나 태블릿, 필기할 종이만 있으면 됩니다.'],['학습 분석 화면은 누가 볼 수 있나요?','학생 계정으로 로그인하면 학생과 학부모님이 함께 볼 수 있습니다. 계정은 첫 수업 때 발급합니다.'],['학원과 같이 다녀도 되나요?','가능합니다. 학원 진도를 알려 주시면 겹치지 않게 진행합니다.'],['수업을 빠지면 어떻게 하나요?','하루 전까지 알려 주시면 같은 주 안에 보강합니다.'],['수업료는 언제 내나요?','4주 단위로 첫 수업 전에 냅니다.']];
 $('faqList').innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 
-/* 상담 신청 */
+/* 상담 신청: 메일 전송 */
 $('fGrade').innerHTML='<option value="">선택</option>'+grades.map(g=>`<option>${g[0]}</option>`).join('');
 const ids=['fName','fGrade','fPhone','fScore','fTime','fMemo'];
 try{const d=JSON.parse(localStorage.getItem('apply')||'{}');for(const k of ids)if(d[k])$(k).value=d[k]}catch(e){}
 $('form').addEventListener('input',()=>{const d={};for(const k of ids)d[k]=$(k).value;try{localStorage.setItem('apply',JSON.stringify(d))}catch(e){}});
 let text='';
-$('form').addEventListener('submit',e=>{
+$('form').addEventListener('submit',async e=>{
   e.preventDefault();
   const v=Object.fromEntries(ids.map(k=>[k,$(k).value.trim()]));
   const miss=[];if(!v.fName)miss.push('학생 이름');if(!v.fGrade)miss.push('학년');if(!/^0\d{1,2}-?\d{3,4}-?\d{4}$/.test(v.fPhone))miss.push('연락처');if(!v.fTime)miss.push('가능한 시간');
-  if(miss.length){$('fErr').textContent='입력 확인: '+miss.join(', ');return}
-  $('fErr').textContent='';
+  const m=$('fMsg');
+  if(miss.length){m.className='msg err';m.textContent='입력 확인: '+miss.join(', ');return}
   text=['수학 과외 상담 신청',`학생: ${v.fName} (${v.fGrade})`,`연락처: ${v.fPhone}`,v.fScore&&`최근 점수: ${v.fScore}`,`가능한 시간: ${v.fTime}`,v.fMemo&&`문의: ${v.fMemo}`].filter(Boolean).join('\n');
-  $('doneText').textContent=text;$('done').classList.add('on');
+  const btn=$('fBtn');btn.disabled=true;btn.textContent='보내는 중';m.className='msg';m.textContent='';
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/'+MAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({'학생 이름':v.fName,'학년':v.fGrade,'연락처':v.fPhone,'최근 점수':v.fScore||'-','가능한 시간':v.fTime,'문의 내용':v.fMemo||'-',_subject:`[상담 신청] ${v.fName} (${v.fGrade})`,_template:'table',_captcha:'false'})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||String(j.success)==='false')throw new Error(j.message||'send failed');
+    m.className='msg ok';m.textContent='신청이 접수되었습니다. 하루 안에 연락드립니다.';
+    $('form').querySelectorAll('input,textarea').forEach(x=>x.value='');$('fGrade').value='';try{localStorage.removeItem('apply')}catch(e){}
+  }catch(err){
+    m.className='msg err';m.textContent='전송하지 못했습니다. 아래 내용을 문자로 보내 주세요.';
+    $('fbText').textContent=text;$('fallback').classList.add('on');
+  }
+  btn.disabled=false;btn.textContent='상담 신청 보내기';
 });
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text);$('copy').textContent='복사됨'}catch(e){$('copy').textContent='복사 실패'}setTimeout(()=>$('copy').textContent='복사',2000)});
+
+/* 학생 로그인 (예시 계정만) */
+const dlg=$('login');
+const open=()=>{$('lMsg').textContent='';dlg.showModal?dlg.showModal():dlg.setAttribute('open','')};
+$('openLogin').addEventListener('click',open);$('openLogin2').addEventListener('click',open);
+$('closeLogin').addEventListener('click',()=>dlg.close());
+$('loginForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  if($('lId').value.trim()==='demo'&&$('lPw').value==='demo'){dlg.close();location.hash='analysis';document.getElementById('analysis').scrollIntoView();return}
+  $('lMsg').textContent='등록된 계정이 아닙니다. 계정은 첫 수업 때 발급됩니다.';
+});
+
 /* 스크롤 효과 */
-{
-  const words1=['초5 – 고3','1:1 수업','방문 · 화상','주 180분부터'],words2=['내신','수능','오답 분석','진단 수업','시험 대비'];
-  const fill=(el,w)=>{el.innerHTML=Array(4).fill(w.map(x=>`<span>${x}</span>`).join('')).join('')};
-  fill($('ln1'),words1);fill($('ln2'),words2);
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const hero=document.querySelector('.hero'),h1=hero.querySelector('h1'),row=hero.querySelector('.row'),band=document.querySelector('.band2');
-  let ticking=false;
-  const frame=()=>{
-    ticking=false;
-    const y=scrollY,hh=hero.offsetHeight,p=Math.min(1,Math.max(0,y/hh));
-    if(!reduce){
-      h1.style.transform=`translateY(${p*hh*0.25}px) scale(${1-p*0.12})`;
-      h1.style.opacity=1-p*0.9;
-      row.style.opacity=Math.max(0,1-p*1.4);
-    }
-    const r=band.getBoundingClientRect(),q=(innerHeight-r.top)/(innerHeight+r.height);
-    const w=$('ln1').scrollWidth/4;
-    $('ln1').style.transform=`translateX(${-q*w*0.9}px)`;
-    $('ln2').style.transform=`translateX(${-w+q*w*0.9}px)`;
-  };
-  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}},{passive:true});
-  addEventListener('resize',frame);frame();
-  if(!reduce&&'IntersectionObserver' in window){
-    document.documentElement.classList.add('anim');
-    const targets=[...document.querySelectorAll('section h2, section .sh p, .seg, .grades, .steps li, .cmp, .plans, details, form')];
-    for(const el of targets)el.classList.add('rv');
-    document.querySelectorAll('.steps li').forEach((el,i)=>el.style.transitionDelay=(i%3)*90+'ms');
-    const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px'});
-    for(const el of targets)io.observe(el);
-  }
+const fill=(el,w)=>{el.innerHTML=Array(4).fill(w.map(x=>`<span>${x}</span>`).join('')).join('')};
+fill($('ln1'),['초5 – 고3','화상 1:1','수업마다 리포트','주 180분부터']);fill($('ln2'),['점수 추이','단원별 정답률','오답 유형','내신','수능']);
+const hero=document.querySelector('.hero'),win=$('heroWin'),band=document.querySelector('.band2');
+let ticking=false;
+const frame=()=>{ticking=false;
+  const y=scrollY,hh=hero.offsetHeight,p=Math.min(1,Math.max(0,y/hh));
+  if(!reduce){win.style.transform=`rotateX(${(1-p)*10}deg) translateY(${-p*40}px) scale(${1+p*.04})`;hero.querySelector('.wrap>div').style.opacity=1-p*1.1}
+  const r=band.getBoundingClientRect(),q=(innerHeight-r.top)/(innerHeight+r.height),w=$('ln1').scrollWidth/4;
+  $('ln1').style.transform=`translateX(${-q*w*0.9}px)`;$('ln2').style.transform=`translateX(${-w+q*w*0.9}px)`;
+};
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}},{passive:true});
+addEventListener('resize',frame);frame();
+if(!reduce&&'IntersectionObserver' in window){
+  document.documentElement.classList.add('anim');
+  const targets=[...document.querySelectorAll('section h2, section .sh p, .feat div, .demo, .seg, .grades, .steps li, .plans, details, form')];
+  for(const el of targets)el.classList.add('rv');
+  document.querySelectorAll('.feat div').forEach((el,i)=>el.style.transitionDelay=(i%2)*100+'ms');
+  const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px'});
+  for(const el of targets)io.observe(el);
 }
 }
 </script>
