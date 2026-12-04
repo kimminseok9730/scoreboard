@@ -113,6 +113,18 @@ form .btn{justify-self:start}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:28px;font-size:14px;color:var(--soft)}
 @media(max-width:860px){.hero .row{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .row .btn{grid-column:1/-1;justify-self:start}.cmp,.sec,.apply .grid{grid-template-columns:minmax(0,1fr)}.cmp>div+div{border-left:0;border-top:1px solid var(--line)}}
 @media(max-width:640px){header nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}header nav a{flex:none}.steps li{grid-template-columns:48px minmax(0,1fr)}.steps li span{grid-column:2}.steps li::before{font-size:28px}.hero{min-height:0}.two{grid-template-columns:minmax(0,1fr)}.units{columns:1}.grades>div,.cmp>div{padding:22px}.grades>div+div{grid-template-columns:minmax(0,1fr)}}
+/* 스크롤 효과 */
+.hero{position:sticky;top:61px;z-index:0}
+section,.band2,footer{position:relative;z-index:1;background:var(--bg)}
+section.apply{background:var(--sub)}
+.hero h1,.hero .row{will-change:transform,opacity}
+.band2{overflow:hidden;padding-block:clamp(28px,4vw,56px);border-top:1px solid var(--line)}
+.band2 .ln{white-space:nowrap;font-size:clamp(52px,9.5vw,136px);font-weight:800;letter-spacing:-.055em;line-height:1.08;will-change:transform}
+.band2 .ln.o{color:light-dark(#d6d8dd,#34363c)}
+.band2 .ln span{margin-right:.5em}
+html.anim .rv{opacity:0;transform:translateY(48px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+html.anim .rv.in{opacity:1;transform:none}
+@media(max-width:640px){.hero{position:relative;top:0}}
 </style>
 </head>
 <body>
@@ -133,6 +145,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     <a class="btn" href="#apply">상담 신청</a>
   </dl>
 </div></div>
+
+<div class="band2" aria-hidden="true">
+  <div class="ln" id="ln1"></div>
+  <div class="ln o" id="ln2"></div>
+</div>
 
 <section id="course"><div class="wrap sec">
   <div class="sh"><h2>과정</h2><p class="soft">학교 진도를 기준으로 하고, 이전 학년 내용이 부족하면 함께 복습합니다.</p></div>
@@ -261,8 +278,11 @@ const opts=['주 1회 180분','주 2회 90분','주 2회 180분'];
 const fees=[['초5 – 초6',200000,380000],['중1 – 중3',250000,480000],['고1',280000,540000],['고2 – 고3',300000,580000]];
 const won=n=>n.toLocaleString('ko-KR')+'원';
 const showFee=i=>{const n=[4,8,8][i],m=[180,90,180][i],k=i===2?2:1,hrs=n*m/60,max=fees[3][2];
-  $('plans').innerHTML=fees.map(([g,...v])=>{const t=v[k-1];return `<div class="plan"><span class="g">${g}</span><span class="amt">${won(t)}</span><span class="per">4주 · ${m}분 × ${n}회 · 1회 ${won(Math.round(t/n/100)*100)}</span></div>`}).join('')};
-seg('feeTabs',opts,0,showFee);showFee(0);
+  $('plans').innerHTML=fees.map(([g,...v])=>{const t=v[k-1];return `<div class="plan"><span class="g">${g}</span><span class="amt" data-v="${t}">${won(t)}</span><span class="per">4주 · ${m}분 × ${n}회 · 1회 ${won(Math.round(t/n/100)*100)}</span></div>`}).join('')};
+const countUp=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(const el of document.querySelectorAll('.plan .amt')){const t=+el.dataset.v,st=performance.now();const step=now=>{const k=Math.min(1,(now-st)/900),e=1-(1-k)**3;el.textContent=won(Math.round(t*e/1000)*1000);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}};
+let feeSeen=false;
+seg('feeTabs',opts,0,i=>{showFee(i);if(feeSeen)countUp()});showFee(0);
+if('IntersectionObserver' in window){const io2=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){feeSeen=true;io2.disconnect();countUp()}},{threshold:.3});io2.observe($('plans'))}
 
 /* 문의 */
 const faq=[['첫 수업도 수업료가 있나요?','전화 상담과 첫 진단 수업은 무료입니다.'],['학원과 같이 다녀도 되나요?','가능합니다. 학원 진도를 알려 주시면 겹치지 않게 진행합니다.'],['방문 수업과 화상 수업은 어떻게 다른가요?','방문은 학생 집에서, 화상은 태블릿 필기 화면을 공유하며 진행합니다. 수업 내용은 같습니다.'],['수업을 빠지면 어떻게 하나요?','하루 전까지 알려 주시면 같은 주 안에 보강합니다.'],['수업료는 언제 내나요?','4주 단위로 첫 수업 전에 냅니다.']];
@@ -284,6 +304,38 @@ $('form').addEventListener('submit',e=>{
   $('doneText').textContent=text;$('done').classList.add('on');
 });
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text);$('copy').textContent='복사됨'}catch(e){$('copy').textContent='복사 실패'}setTimeout(()=>$('copy').textContent='복사',2000)});
+/* 스크롤 효과 */
+{
+  const words1=['초5 – 고3','1:1 수업','방문 · 화상','주 180분부터'],words2=['내신','수능','오답 분석','진단 수업','시험 대비'];
+  const fill=(el,w)=>{el.innerHTML=Array(4).fill(w.map(x=>`<span>${x}</span>`).join('')).join('')};
+  fill($('ln1'),words1);fill($('ln2'),words2);
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hero=document.querySelector('.hero'),h1=hero.querySelector('h1'),row=hero.querySelector('.row'),band=document.querySelector('.band2');
+  let ticking=false;
+  const frame=()=>{
+    ticking=false;
+    const y=scrollY,hh=hero.offsetHeight,p=Math.min(1,Math.max(0,y/hh));
+    if(!reduce){
+      h1.style.transform=`translateY(${p*hh*0.25}px) scale(${1-p*0.12})`;
+      h1.style.opacity=1-p*0.9;
+      row.style.opacity=Math.max(0,1-p*1.4);
+    }
+    const r=band.getBoundingClientRect(),q=(innerHeight-r.top)/(innerHeight+r.height);
+    const w=$('ln1').scrollWidth/4;
+    $('ln1').style.transform=`translateX(${-q*w*0.9}px)`;
+    $('ln2').style.transform=`translateX(${-w+q*w*0.9}px)`;
+  };
+  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}},{passive:true});
+  addEventListener('resize',frame);frame();
+  if(!reduce&&'IntersectionObserver' in window){
+    document.documentElement.classList.add('anim');
+    const targets=[...document.querySelectorAll('section h2, section .sh p, .seg, .grades, .steps li, .cmp, .plans, details, form')];
+    for(const el of targets)el.classList.add('rv');
+    document.querySelectorAll('.steps li').forEach((el,i)=>el.style.transitionDelay=(i%3)*90+'ms');
+    const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px'});
+    for(const el of targets)io.observe(el);
+  }
+}
 }
 </script>
 </body>
