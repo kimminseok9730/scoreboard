@@ -6,238 +6,193 @@
 <title>수학 과외</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&family=STIX+Two+Text:ital,wght@1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&family=STIX+Two+Text:ital,wght@1,500&display=swap" rel="stylesheet">
 <style>
-/* VOICE 모던하고 차분한 1:1 수학 과외 사이트
-   IDEA 잘 만든 학습 앱의 화면: 정돈된 카드 위에서 수학이 실제로 움직임
-   PICTURE 첫 화면 큰 다크 카드 속 좌표평면. 꼭짓점을 끌면 포물선과 식이 같이 바뀜
-   COLOUR 흰 바탕, 거의 검정 잉크, 코발트 #2f5bff 하나, 회색 면. 밤에는 먹색 바탕
-   TYPE Inter + Noto Sans KR, 굵은 제목에 좁은 자간. 수식만 STIX 이탤릭
-   LAYOUT 제목 위, 아래 크기가 다른 카드 묶음(그래프 2칸 + 작은 카드) / 폰: 한 줄씩 */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0c0f);--ink:light-dark(#0b0c0f,#f3f4f6);--soft:light-dark(#5f6672,#9aa1ad);--line:light-dark(#e7e9ee,#23262d);--card:light-dark(#f4f5f7,#15171c);--acc:light-dark(#2f5bff,#6d8bff);--accs:light-dark(#eaf0ff,#17204a);--dark:#0e0f13}
+/* VOICE 정갈하고 담백한 개인 수학 과외 안내. 꾸밈 문구 없음
+   IDEA 잘 정리된 수학 교재의 한 페이지: 가는 선, 넓은 여백, 정확한 그래프
+   PICTURE 첫 화면의 좌표평면 하나. 꼭짓점을 움직이면 식과 해가 바뀜
+   COLOUR 흰 바탕, 검정 글씨, 회색 선, 파랑 #2f5bff는 그래프와 선택 상태에만
+   TYPE Inter + Noto Sans KR, 수식만 STIX 이탤릭
+   LAYOUT 한 기준선에 맞춘 단정한 2단. 섹션은 가는 선으로만 구분 / 폰: 1단 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#111111,#ededee);--soft:light-dark(#6b6f76,#9a9ea6);--line:light-dark(#e6e7ea,#26282c);--sub:light-dark(#f6f7f8,#17181b);--acc:light-dark(#2f5bff,#7b96ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,"Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-x:clip;-webkit-font-smoothing:antialiased}
+html{scroll-padding-top:68px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Inter,"Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-h1,h2,h3{margin:0;letter-spacing:-.035em;text-wrap:balance}
-h1{font-size:clamp(40px,6vw,72px);line-height:1.08;font-weight:800}
-h2{font-size:clamp(30px,3.6vw,44px);line-height:1.12;font-weight:800;margin-bottom:12px}
-h3{font-size:19px;line-height:1.35;font-weight:700;letter-spacing:-.02em}
-p{margin:0 0 12px;max-width:62ch}
-.m{font-family:"STIX Two Text",serif;font-style:italic;white-space:nowrap}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.03em;line-height:1.2}
+h1{font-size:clamp(36px,5vw,56px)}
+h2{font-size:clamp(26px,3vw,34px)}
+h3{font-size:17px;letter-spacing:-.01em}
+p{margin:0;max-width:62ch}
 .soft{color:var(--soft)}
 .small{font-size:13px;color:var(--soft)}
-.band{padding:clamp(56px,8vw,120px) max(5vw,16px)}
-.wrap{max-width:1200px;margin:0 auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;font:600 16px Inter,"Noto Sans KR",sans-serif;text-decoration:none;border:0;background:var(--ink);color:var(--bg);cursor:pointer;transition:transform .15s}
-.btn:hover{transform:translateY(-1px)}
-.btn.acc{background:var(--acc);color:#fff}
-.btn.ghost{background:var(--card);color:var(--ink)}
-:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-header{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;padding:12px max(5vw,16px);max-width:calc(1200px + 10vw)}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.03em;text-decoration:none;margin-right:auto}
-.logo svg{width:28px;height:28px}
-header nav{display:flex;gap:4px 24px;flex-wrap:wrap;font-size:15px;font-weight:500;color:var(--soft)}
+.m{font-family:"STIX Two Text",serif;font-style:italic;white-space:nowrap}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:max(5vw,16px)}
+section{padding-block:clamp(56px,7vw,96px);border-top:1px solid var(--line)}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px 48px;margin-bottom:36px;align-items:end}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:10px;font:600 15px Inter,"Noto Sans KR",sans-serif;text-decoration:none;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn.line{background:transparent;color:var(--ink);border-color:var(--line)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+header{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;min-height:60px}
+.logo{font-weight:700;font-size:17px;letter-spacing:-.02em;text-decoration:none;margin-right:auto}
+header nav{display:flex;flex-wrap:wrap;gap:4px 24px;font-size:15px;color:var(--soft)}
 header nav a{text-decoration:none;padding:8px 0}
 header nav a:hover{color:var(--ink)}
-header .btn{min-height:40px;padding:0 18px;font-size:14px}
-.hero{padding-bottom:clamp(40px,5vw,72px)}
-.hero .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.62fr);gap:24px 48px;align-items:end;margin-bottom:40px}
-.hero .lead{font-size:19px;color:var(--soft);margin:0 0 24px}
-.hero .cta{display:flex;flex-wrap:wrap;gap:10px}
-.pill{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--acc);background:var(--accs);border-radius:999px;padding:6px 14px;margin-bottom:22px}
-.pill i{width:7px;height:7px;border-radius:50%;background:var(--acc)}
-.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.tile{background:var(--card);border-radius:28px;padding:28px;position:relative;overflow:hidden}
-.tile .k{font-size:clamp(34px,4vw,48px);font-weight:800;letter-spacing:-.04em;line-height:1;margin:0 0 10px;font-variant-numeric:tabular-nums}
-.tile p{margin:0;color:var(--soft);font-size:15px}
-.tile.graph{grid-column:span 2;grid-row:span 2;background:var(--dark);color:#f3f4f6;padding:0;min-height:520px;display:flex;flex-direction:column}
-.graph .fig{position:relative;flex:1;min-height:360px}
-.graph svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
-.graph svg:active{cursor:grabbing}
-.read{position:absolute;left:20px;top:20px;width:min(360px,calc(100% - 40px));background:rgba(22,24,30,.82);backdrop-filter:blur(10px);border:1px solid #2a2d36;border-radius:20px;padding:18px 20px}
+.hero{padding-block:clamp(48px,7vw,96px) clamp(48px,6vw,80px)}
+.hero .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;margin-bottom:40px}
+.hero .facts{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px;color:var(--soft);font-size:16px}
+.hero .facts span{white-space:nowrap}
+.hero .cta{display:flex;flex-wrap:wrap;gap:8px}
+.graph{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.fig{position:relative;min-height:400px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.fig svg:active{cursor:grabbing}
+.side{border-left:1px solid var(--line);padding:28px;display:flex;flex-direction:column;gap:18px}
 .eq{font-family:"STIX Two Text",serif;font-style:italic;font-size:30px;line-height:1.2;white-space:nowrap}
-.read .row{font-size:14px;color:#a3a9b5;margin-top:8px}
-.read .row b{color:#fff;font-weight:600}
-.aset{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:12px;font-size:15px;color:#a3a9b5}
-.aset button{min-width:40px;min-height:36px;border-radius:10px;border:1px solid #333743;background:transparent;color:#e7e9ee;font:500 15px Inter,sans-serif;cursor:pointer}
-.aset button[aria-pressed=true]{background:#2f5bff;border-color:#2f5bff;color:#fff}
-.gfoot{display:flex;justify-content:space-between;gap:12px;padding:16px 22px;border-top:1px solid #23262d;font-size:14px;color:#a3a9b5}
-.tile.blue{background:var(--acc);color:#fff}
-.tile.blue p{color:rgba(255,255,255,.85)}
-.icon{width:44px;height:44px;border-radius:14px;background:var(--bg);display:grid;place-items:center;margin-bottom:22px}
-.icon svg{width:22px;height:22px}
-.tile.blue .icon{background:rgba(255,255,255,.16)}
-.tabs{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--bg);border-radius:999px;padding:5px;margin:28px 0 20px}
-.tabs button{min-height:42px;padding:0 18px;border-radius:999px;border:0;background:transparent;color:var(--soft);font:600 15px Inter,"Noto Sans KR",sans-serif;cursor:pointer;white-space:nowrap}
-.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.unit{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px}
-.unit .tile{padding:32px}
-.unit h3{font-size:28px;font-weight:800;margin-bottom:18px;letter-spacing:-.03em}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips span{background:var(--card);border-radius:999px;padding:7px 15px;font-size:15px;font-weight:500}
-.stuck{background:var(--acc);color:#fff}
-.stuck b{display:block;font-size:14px;margin-bottom:10px;opacity:.85;font-weight:600}
-.stuck span{font-size:19px;line-height:1.6;font-weight:500;letter-spacing:-.01em}
-.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:36px}
-.cmp .tile{padding:32px;display:flex;flex-direction:column}
-.tag{display:inline-block;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;margin-bottom:16px;align-self:flex-start}
-.tag.bad{background:light-dark(#ffe9e6,#3a1714);color:light-dark(#d4321c,#ff8a7a)}
-.tag.good{background:var(--accs);color:var(--acc)}
-.q{font-size:16px;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--line)}
-.sol{font-family:"STIX Two Text",serif;font-style:italic;font-size:21px;line-height:1.95}
-.sol s{text-decoration-color:#e5484d;text-decoration-thickness:2px}
-.why{margin-top:auto!important;padding-top:16px;font-size:15px}
+dl.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:0;font-size:15px}
+dl.kv dt{color:var(--soft)}
+dl.kv dd{margin:0;font-weight:500;font-variant-numeric:tabular-nums}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-width:44px;min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 15px Inter,"Noto Sans KR",sans-serif;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.side .small{margin-top:auto}
+.grades{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:16px;margin-top:20px}
+.grades>div{padding:28px}
+.grades>div+div{border-left:1px solid var(--line)}
+.grades h3{font-size:20px;margin-bottom:14px}
+.units{list-style:none;margin:0;padding:0;columns:2;column-gap:32px}
+.units li{padding:9px 0;border-bottom:1px solid var(--line);break-inside:avoid;font-size:15px}
+.label{font-size:13px;color:var(--soft);margin-bottom:10px;display:block}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.cmp>div{padding:28px;display:flex;flex-direction:column;gap:14px}
+.cmp>div+div{border-left:1px solid var(--line)}
+.q{font-size:15px;color:var(--soft)}
+.sol{font-family:"STIX Two Text",serif;font-style:italic;font-size:20px;line-height:1.9}
+.sol s{text-decoration-color:var(--soft);text-decoration-thickness:1.5px}
 #mini{display:block;width:100%;height:auto}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
-.steps .tile{padding:26px}
-.steps .n{font:600 13px Inter,"Noto Sans KR",sans-serif;color:var(--acc);margin-bottom:28px;display:inline-block;background:var(--accs);padding:3px 11px;border-radius:999px}
-.steps h3{margin-bottom:6px}
-.price{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;margin-bottom:28px}
-.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.plan{border-radius:28px;padding:26px;display:flex;flex-direction:column;gap:4px;background:var(--bg)}
-.plan.hot{box-shadow:inset 0 0 0 2px var(--acc)}
-.plan .g{font-weight:700;font-size:18px;letter-spacing:-.02em}
-.plan .amt{font-size:clamp(28px,3vw,34px);font-weight:800;letter-spacing:-.04em;white-space:nowrap;margin-top:20px;font-variant-numeric:tabular-nums}
-.plan .per{font-size:14px;color:var(--soft)}
-.plan ul{list-style:none;margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--line);font-size:14px;color:var(--soft);display:grid;gap:8px}
-.plan li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acc);margin:0 10px 2px 0}
-.faq .list{max-width:820px}
-details{border-bottom:1px solid var(--line);padding:20px 0}
-summary{font-weight:600;font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;letter-spacing:-.02em}
+.note{margin-top:auto;font-size:15px;color:var(--soft);border-top:1px solid var(--line);padding-top:14px}
+.steps{list-style:none;margin:40px 0 0;padding:0;border-top:1px solid var(--line)}
+.steps li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:6px 48px;padding:18px 0;border-bottom:1px solid var(--line)}
+.steps li span{color:var(--soft)}
+.feehead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{padding:16px 12px;border-bottom:1px solid var(--line);text-align:left}
+thead th{font-size:13px;font-weight:500;color:var(--soft)}
+th:first-child,td:first-child{padding-left:0}
+th:last-child,td:last-child{padding-right:0}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tbody th{font-weight:600;white-space:nowrap}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+details:first-child{border-top:1px solid var(--line)}
+summary{font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"";width:10px;height:10px;flex:none;margin-top:8px;border-right:2px solid var(--soft);border-bottom:2px solid var(--soft);transform:rotate(45deg);transition:transform .2s}
-details[open] summary::after{transform:rotate(-135deg);margin-top:13px}
-details p{margin:10px 0 0;color:var(--soft)}
-.apply{background:var(--dark);color:#f3f4f6;border-radius:40px;margin:0 max(2vw,8px)}
-.apply .grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px;align-items:start}
-.apply p{color:#a3a9b5;font-size:18px}
-.apply .tel{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:800;letter-spacing:-.03em;margin:28px 0 4px;white-space:nowrap;color:#fff;font-variant-numeric:tabular-nums}
-form{background:#16181e;border:1px solid #262932;border-radius:28px;padding:28px;display:grid;gap:16px}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
-label{display:block;font-weight:500;font-size:14px;margin-bottom:6px;color:#c9cdd5}
-input,select,textarea{width:100%;font:16px Inter,"Noto Sans KR",sans-serif;padding:13px 14px;border:1px solid #2f333d;border-radius:14px;background:#0e0f13;color:#f3f4f6;color-scheme:dark}
-input::placeholder,textarea::placeholder{color:#626875}
-input:focus,select:focus,textarea:focus{border-color:#2f5bff;outline:0;box-shadow:0 0 0 3px rgba(47,91,255,.35)}
-textarea{min-height:92px;resize:vertical}
-form .btn{width:100%}
-.err{color:#ff8a7a;font-size:14px;margin:0}
-#done{display:none;border-top:1px solid #262932;padding-top:16px}
+summary::after{content:"+";color:var(--soft);font-weight:400;font-size:20px;line-height:1.2}
+details[open] summary::after{content:"−"}
+details p{margin-top:8px;color:var(--soft)}
+.apply{background:var(--sub)}
+.apply .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 48px}
+.tel{display:block;font-size:22px;font-weight:600;margin-top:16px;white-space:nowrap;font-variant-numeric:tabular-nums}
+form{display:grid;gap:16px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+label{display:block;font-size:14px;color:var(--soft);margin-bottom:6px}
+input,select,textarea{width:100%;font:16px Inter,"Noto Sans KR",sans-serif;padding:12px 14px;border:1px solid light-dark(#d4d6da,#34363b);border-radius:10px;background:var(--bg);color:var(--ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:0}
+textarea{min-height:96px;resize:vertical}
+form .btn{justify-self:start}
+.err{color:light-dark(#c62828,#ff7b7b);font-size:14px;margin:0}
+#done{display:none;border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--bg)}
 #done.on{display:block}
-#done pre{white-space:pre-wrap;font:15px/1.7 Inter,"Noto Sans KR",sans-serif;background:#0e0f13;border:1px solid #262932;padding:16px;border-radius:14px;margin:10px 0 12px;color:#e7e9ee}
-#done .btn{width:auto;background:#262932;color:#fff}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center;padding:36px max(5vw,16px)}
-footer p{margin:0;font-size:14px;color:var(--soft)}
-@media(max-width:1000px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.tile.graph{grid-row:auto}.apply .grid,.unit,.cmp{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .head{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:720px){header nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}header nav a{flex:none}.tile.graph{min-height:0}.graph .fig{min-height:300px;height:300px;flex:none}.read{position:static;width:auto;background:#16181e;border-radius:0;border-width:1px 0 0}.gfoot{display:none}}
-@media(max-width:560px){.bento,.steps,.two,.plans{grid-template-columns:minmax(0,1fr)}.tile.graph{grid-column:auto}.tabs{display:flex;overflow-x:auto;flex-wrap:nowrap;border-radius:18px}.tabs button{flex:none}.apply{border-radius:28px}form{padding:20px}}
-@media(prefers-reduced-motion:no-preference){.curve.intro{stroke-dasharray:3000;stroke-dashoffset:3000;animation:draw 1.6s .2s cubic-bezier(.3,.7,.2,1) forwards}@keyframes draw{to{stroke-dashoffset:0}}}
+#done pre{white-space:pre-wrap;font:15px/1.7 Inter,"Noto Sans KR",sans-serif;margin:8px 0 14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:28px;font-size:14px;color:var(--soft)}
+@media(max-width:860px){.graph,.grades,.cmp{grid-template-columns:minmax(0,1fr)}.side,.grades>div+div,.cmp>div+div{border-left:0;border-top:1px solid var(--line)}.sh,.apply .grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){header nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}header nav a{flex:none}.fig{min-height:300px}.steps li{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}.units{columns:1}.grades>div,.cmp>div,.side{padding:22px}}
+@media(prefers-reduced-motion:no-preference){.curve.intro{stroke-dasharray:3000;stroke-dashoffset:3000;animation:draw 1.4s .2s ease-out forwards}@keyframes draw{to{stroke-dashoffset:0}}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <a class="logo" href="#top"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--acc)"/><path d="M7 8c2.5 15 11.5 15 14 0" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="14" cy="19.2" r="2.4" fill="#fff"/></svg>수학 과외</a>
-  <nav aria-label="목차"><a href="#course">과정</a><a href="#way">수업 방식</a><a href="#fee">수업료</a><a href="#faq">질문</a></nav>
-  <a class="btn" href="#apply">상담 신청</a>
+  <a class="logo" href="#top">수학 과외</a>
+  <nav aria-label="목차"><a href="#course">과정</a><a href="#way">수업 방식</a><a href="#fee">수업료</a><a href="#faq">문의</a></nav>
+  <a class="btn" href="#apply" style="min-height:38px;padding:0 14px;font-size:14px">상담 신청</a>
 </div></header>
 
-<section class="band hero" id="top"><div class="wrap">
-  <div class="head">
+<div class="hero" id="top"><div class="wrap">
+  <div class="top">
     <div>
-      <span class="pill"><i></i>첫 상담과 진단 수업 무료</span>
-      <h1>개념이 보이면<br>수학은 풀립니다</h1>
+      <h1>수학 과외</h1>
+      <div class="facts"><span>초5 – 고3</span><span>1:1 수업</span><span>방문 또는 화상</span><span>첫 상담 무료</span></div>
     </div>
-    <div>
-      <p class="lead">초5부터 고3까지, 수학만 1:1로 가르칩니다. 식을 외우는 대신 그래프와 그림으로 이해하게 합니다.</p>
-      <div class="cta"><a class="btn acc" href="#apply">무료 상담 신청</a><a class="btn ghost" href="#course">학년별 과정</a></div>
+    <div class="cta"><a class="btn" href="#apply">상담 신청</a><a class="btn line" href="#fee">수업료</a></div>
+  </div>
+  <div class="graph">
+    <div class="fig"><svg id="plane" tabindex="0" role="img" aria-label="이차함수 그래프. 꼭짓점을 끌거나 방향키로 움직일 수 있습니다"></svg></div>
+    <div class="side" aria-live="polite">
+      <div class="eq" id="eq"></div>
+      <dl class="kv"><dt>꼭짓점</dt><dd id="vx"></dd><dt>판별식</dt><dd id="dd"></dd><dt>해</dt><dd id="roots"></dd></dl>
+      <div><span class="label">이차항의 계수 <span class="m">a</span></span><div class="seg" id="aset" role="group" aria-label="a 값"></div></div>
+      <p class="small">그래프의 꼭짓점을 끌어서 옮길 수 있습니다.</p>
     </div>
   </div>
+</div></div>
 
-  <div class="bento">
-    <div class="tile graph">
-      <div class="fig"><svg id="plane" tabindex="0" role="img" aria-label="이차함수 그래프. 꼭짓점을 끌거나 방향키로 움직일 수 있습니다"></svg></div>
-      <div class="read" aria-live="polite">
-        <div class="eq" id="eq"></div>
-        <div class="row">꼭짓점 <b id="vx"></b></div>
-        <div class="row">판별식 <b id="dd"></b> · <span id="roots"></span></div>
-        <div class="aset" role="group" aria-label="a 값"><span class="m">a</span></div>
-      </div>
-      <div class="gfoot"><span>꼭짓점을 끌어 보세요</span><span>그래프가 x축과 만나는 점이 방정식의 해입니다</span></div>
-    </div>
-    <div class="tile blue">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div>
-      <div class="k">1:1</div>
-      <p>한 명만 봅니다. 방문 또는 화상 수업 중 고를 수 있습니다.</p>
-    </div>
-    <div class="tile">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12.5l3 3 5-6"/></svg></div>
-      <div class="k">30분</div>
-      <p>첫 시간 진단 테스트로 막힌 단원부터 찾습니다.</p>
-    </div>
+<section id="course"><div class="wrap">
+  <div class="sh"><h2>과정</h2><p class="soft">학교 진도를 기준으로 하고, 이전 학년 내용이 부족하면 함께 복습합니다.</p></div>
+  <div class="seg" id="tabs" role="group" aria-label="학년 선택"></div>
+  <div class="grades">
+    <div><h3 id="uTitle"></h3><ul class="units" id="uList"></ul></div>
+    <div><span class="label">자주 틀리는 부분</span><p id="uStuck"></p></div>
   </div>
+  <p class="small" style="margin-top:14px">고등 과목은 2022 개정 교육과정 기준. 2028학년도 수능 수학 범위는 대수, 미적분Ⅰ, 확률과 통계입니다.</p>
 </div></section>
 
-<section class="band" id="course" style="background:var(--card)"><div class="wrap">
-  <h2>학년별 과정</h2>
-  <p class="soft">학교 진도에 맞춰 가되, 앞 학년에 빈 곳이 있으면 거기부터 채웁니다.</p>
-  <div class="tabs" id="tabs" role="group" aria-label="학년 선택"></div>
-  <div class="unit">
-    <div class="tile" style="background:var(--bg)"><h3 id="uTitle"></h3><div class="chips" id="uChips"></div></div>
-    <div class="tile stuck"><b>이 학년에서 자주 막히는 곳</b><span id="uStuck"></span></div>
-  </div>
-  <p class="small" style="margin-top:18px">고등 과목은 2022 개정 교육과정 기준입니다. 2028학년도 수능부터 수학은 선택과목 없이 대수, 미적분Ⅰ, 확률과 통계에서 출제됩니다.</p>
-</div></section>
-
-<section class="band" id="way"><div class="wrap">
-  <h2>틀린 이유부터 찾습니다</h2>
-  <p class="soft">같은 문제를 학생은 이렇게 풀어 오고, 수업에서는 이렇게 다시 봅니다.</p>
+<section id="way"><div class="wrap">
+  <div class="sh"><h2>수업 방식</h2><p class="soft">예시: 구간이 주어진 이차함수의 최댓값과 최솟값</p></div>
   <div class="cmp">
-    <div class="tile">
-      <span class="tag bad">학생 풀이</span>
-      <div class="q"><span class="m">−1 ≤ x ≤ 4</span>에서 <span class="m">y = x² − 4x + 1</span>의 최댓값과 최솟값을 구하시오.</div>
+    <div>
+      <span class="label">학생 풀이</span>
+      <p class="q"><span class="m">−1 ≤ x ≤ 4</span>에서 <span class="m">y = x² − 4x + 1</span>의 최댓값과 최솟값</p>
       <div class="sol">y = (x − 2)² − 3<br>최솟값 −3 (x = 2)<br><s>최댓값 1 (x = 4)</s></div>
-      <p class="why soft">꼭짓점에서 가까운 끝만 확인했습니다. 구간의 양 끝을 둘 다 넣어 봐야 합니다.</p>
+      <p class="note">구간의 한쪽 끝만 대입했습니다.</p>
     </div>
-    <div class="tile">
-      <span class="tag good">수업에서</span>
-      <div class="q">그래프를 그리고 구간을 칠하면 답이 보입니다.</div>
-      <svg id="mini" viewBox="0 0 440 250" role="img" aria-label="구간 −1부터 4까지의 포물선. x가 −1일 때 최댓값 6, x가 2일 때 최솟값 −3"></svg>
-      <p class="why soft">꼭짓점 x = 2에서 최솟값 −3, 꼭짓점에서 더 먼 끝 x = −1에서 최댓값 6.</p>
+    <div>
+      <span class="label">수업 풀이</span>
+      <svg id="mini" viewBox="0 0 440 240" role="img" aria-label="구간 −1부터 4까지의 포물선. x가 −1일 때 최댓값 6, x가 2일 때 최솟값 −3"></svg>
+      <p class="note">그래프에 구간을 표시하고 양 끝을 비교합니다. 최댓값 6 (x = −1), 최솟값 −3 (x = 2).</p>
     </div>
   </div>
-  <div class="steps">
-    <div class="tile"><span class="n">상담</span><h3>전화 상담</h3><p>최근 시험 점수, 쓰는 교재, 학원 여부를 듣고 수업 횟수를 정합니다.</p></div>
-    <div class="tile"><span class="n">진단</span><h3>첫 시간 진단</h3><p>현재 학년과 바로 앞 학년 범위를 풀어 보고, 실수인지 개념 문제인지 나눕니다.</p></div>
-    <div class="tile"><span class="n">수업</span><h3>학생이 설명하게</h3><p>설명은 짧게, 푸는 시간은 길게. 풀이를 말로 설명할 수 있어야 다음 단원으로 갑니다.</p></div>
-    <div class="tile"><span class="n">숙제</span><h3>확인까지가 숙제</h3><p>하루 30~40분 분량. 다음 수업 처음에 틀린 문제만 다시 풉니다.</p></div>
-    <div class="tile"><span class="n">시험</span><h3>내신 4주 전부터</h3><p>학교 프린트와 기출 위주로 바꾸고, 시험 전 주에 실제 시간으로 모의 시험을 봅니다.</p></div>
-    <div class="tile"><span class="n">연락</span><h3>매 수업 후 피드백</h3><p>진도와 숙제를 문자로 보내고, 시험 뒤에는 결과와 다음 계획을 말씀드립니다.</p></div>
-  </div>
+  <ol class="steps">
+    <li><h3>상담</h3><span>최근 시험 점수, 사용 중인 교재, 학원 여부를 확인하고 수업 횟수를 정합니다.</span></li>
+    <li><h3>진단</h3><span>첫 수업에서 현재 학년과 이전 학년 범위를 30분 동안 풀고 결과를 공유합니다.</span></li>
+    <li><h3>수업</h3><span>개념 설명 후 학생이 직접 풀고, 풀이 과정을 말로 설명하게 합니다.</span></li>
+    <li><h3>숙제</h3><span>하루 30~40분 분량입니다. 다음 수업 시작 때 틀린 문제를 다시 풉니다.</span></li>
+    <li><h3>시험 대비</h3><span>내신 4주 전부터 학교 프린트와 기출 위주로 진행하고, 시험 전 주에 모의 시험을 봅니다.</span></li>
+    <li><h3>피드백</h3><span>수업마다 진도와 숙제를 문자로 보내고, 시험 후 결과를 정리해 드립니다.</span></li>
+  </ol>
 </div></section>
 
-<section class="band" id="fee" style="background:var(--card)"><div class="wrap">
-  <div class="price">
-    <div><h2>수업료</h2><p class="soft" style="margin:0">1:1 수업, 4주 기준. 교재비 별도.</p></div>
-    <div class="tabs" id="feeTabs" role="group" aria-label="수업 횟수" style="margin:0"></div>
-  </div>
-  <div class="plans" id="plans"></div>
-  <p class="small" style="margin-top:16px">예시 금액입니다.</p>
+<section id="fee"><div class="wrap">
+  <div class="sh"><h2>수업료</h2><p class="soft">1:1 수업, 4주 기준입니다. 교재비는 별도입니다.</p></div>
+  <div class="feehead"><div class="seg" id="feeTabs" role="group" aria-label="수업 횟수"></div><span class="small">예시 금액</span></div>
+  <div class="scroll"><table>
+    <thead><tr><th>학년</th><th class="n">4주 수업료</th><th class="n">1회</th><th class="n">수업 시간</th></tr></thead>
+    <tbody id="feeRows"></tbody>
+  </table></div>
 </div></section>
 
-<section class="band faq" id="faq"><div class="wrap">
-  <h2>자주 묻는 질문</h2>
-  <div class="list" id="faqList" style="margin-top:20px"></div>
+<section id="faq"><div class="wrap">
+  <div class="sh"><h2>문의</h2><p class="soft">자주 받는 질문입니다.</p></div>
+  <div id="faqList" style="max-width:760px"></div>
 </div></section>
 
-<section class="band apply" id="apply"><div class="wrap grid">
+<section class="apply" id="apply"><div class="wrap grid">
   <div>
     <h2>상담 신청</h2>
-    <p>아이가 어느 단원에서 막혔는지, 첫 시간에 같이 찾아 드립니다. 남겨 주시면 하루 안에 연락드립니다.</p>
+    <p class="soft" style="margin-top:12px">작성한 내용을 문자로 보내 주시면 연락드립니다.</p>
     <span class="tel">010-1234-5678</span>
-    <p style="font-size:15px">평일 오후 2시~10시 통화 가능</p>
+    <p class="small">평일 14:00–22:00</p>
   </div>
   <form id="form" novalidate>
     <div class="two">
@@ -245,30 +200,28 @@ footer p{margin:0;font-size:14px;color:var(--soft)}
       <div><label for="fGrade">학년</label><select id="fGrade"></select></div>
     </div>
     <div class="two">
-      <div><label for="fPhone">학부모 연락처</label><input id="fPhone" inputmode="tel" placeholder="010-0000-0000"></div>
-      <div><label for="fScore">최근 수학 점수 (선택)</label><input id="fScore" placeholder="예: 중간고사 72점"></div>
+      <div><label for="fPhone">연락처</label><input id="fPhone" inputmode="tel" placeholder="010-0000-0000"></div>
+      <div><label for="fScore">최근 수학 점수 (선택)</label><input id="fScore"></div>
     </div>
-    <div><label for="fTime">가능한 요일과 시간</label><input id="fTime" placeholder="예: 화·목 저녁 7시 이후"></div>
-    <div><label for="fMemo">고민되는 점 (선택)</label><textarea id="fMemo" placeholder="예: 함수 단원부터 점수가 떨어졌어요"></textarea></div>
+    <div><label for="fTime">가능한 요일과 시간</label><input id="fTime" placeholder="화, 목 19시 이후"></div>
+    <div><label for="fMemo">문의 내용 (선택)</label><textarea id="fMemo"></textarea></div>
     <p class="err" id="fErr" aria-live="polite"></p>
-    <button class="btn acc" type="submit">신청 내용 만들기</button>
+    <button class="btn" type="submit">작성 완료</button>
     <div id="done">
-      <b>아래 내용을 문자로 보내 주세요.</b>
+      <span class="label" style="margin:0">문자로 보낼 내용</span>
       <pre id="doneText"></pre>
-      <button type="button" class="btn" id="copy">복사하기</button>
+      <button type="button" class="btn line" id="copy">복사</button>
     </div>
   </form>
 </div></section>
 
-<footer><div class="wrap">
-  <a class="logo" href="#top" style="margin:0">수학 과외</a>
-  <p>상담 010-1234-5678 · 전화번호와 수업료는 예시입니다</p>
-</div></footer>
+<footer><div class="wrap"><span>수학 과외</span><span>010-1234-5678 · 연락처와 수업료는 예시입니다</span></div></footer>
 
 <script>
 {
 const $=id=>document.getElementById(id);
 const fmt=n=>{const r=Math.round(n*100)/100;return (r<0?'−':'')+String(Math.abs(r))};
+const seg=(el,items,cur,on)=>{$(el).innerHTML=items.map((t,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===cur}">${t}</button>`).join('');$(el).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of $(el).children)x.setAttribute('aria-pressed',x===b);on(+b.dataset.i)})};
 
 /* 좌표평면 */
 const st={a:1,p:2.5,q:-0.25};
@@ -276,23 +229,23 @@ const s=$('plane');
 let intro=true,U=48,ox=0,oy=0;
 function draw(){
   const W=s.clientWidth,H=s.clientHeight;if(!W)return;
-  U=W<520?32:W<760?44:54;
-  const wide=W>640;
-  ox=Math.round(wide?W*0.66-2.5*U:W*0.5-2.5*U);oy=Math.round(H*(wide?0.8:0.78));
+  const cs=getComputedStyle(document.body);
+  U=W<520?32:W<760?42:50;
+  ox=Math.round(W*0.5-2.5*U);oy=Math.round(H*0.78);
   const X=x=>ox+x*U,Y=y=>oy-y*U;
   const x0=Math.floor(-ox/U)-1,x1=Math.ceil((W-ox)/U)+1,y0=Math.floor((oy-H)/U)-1,y1=Math.ceil(oy/U)+1;
   let g='';
-  for(let i=x0;i<=x1;i++)g+=`<line x1="${X(i)}" x2="${X(i)}" y1="0" y2="${H}" stroke="#1b1d24"/>`;
-  for(let j=y0;j<=y1;j++)g+=`<line y1="${Y(j)}" y2="${Y(j)}" x1="0" x2="${W}" stroke="#1b1d24"/>`;
-  g+=`<line x1="0" x2="${W}" y1="${oy}" y2="${oy}" stroke="#4a4f5c" stroke-width="1.5"/><line x1="${ox}" x2="${ox}" y1="0" y2="${H}" stroke="#4a4f5c" stroke-width="1.5"/>`;
+  for(let i=x0;i<=x1;i++)g+=`<line x1="${X(i)}" x2="${X(i)}" y1="0" y2="${H}" stroke="var(--line)"/>`;
+  for(let j=y0;j<=y1;j++)g+=`<line y1="${Y(j)}" y2="${Y(j)}" x1="0" x2="${W}" stroke="var(--line)"/>`;
+  g+=`<line x1="0" x2="${W}" y1="${oy}" y2="${oy}" stroke="var(--soft)"/><line x1="${ox}" x2="${ox}" y1="0" y2="${H}" stroke="var(--soft)"/>`;
   let lab='';const step=W<520?2:1;
-  for(let i=x0;i<=x1;i++){if(i===0||i%step)continue;lab+=`<text x="${X(i)}" y="${oy+20}" text-anchor="middle">${i<0?'−'+(-i):i}</text>`}
+  for(let i=x0;i<=x1;i++){if(i===0||i%step)continue;lab+=`<text x="${X(i)}" y="${oy+18}" text-anchor="middle">${i<0?'−'+(-i):i}</text>`}
   for(let j=y0;j<=y1;j++){if(j===0||j%step)continue;lab+=`<text x="${ox-8}" y="${Y(j)+4}" text-anchor="end">${j<0?'−'+(-j):j}</text>`}
   let d='';for(let px=-4;px<=W+4;px+=3){const x=(px-ox)/U,y=st.a*(x-st.p)**2+st.q,py=Y(y);if(py<-400||py>H+400)continue;d+=(d?'L':'M')+px.toFixed(1)+' '+py.toFixed(1)}
   const disc=-st.q/st.a;let pts='',rs=[];
-  if(disc>=0){const r=Math.sqrt(disc);rs=r<1e-9?[st.p]:[st.p-r,st.p+r];for(const x of rs)pts+=`<circle cx="${X(x)}" cy="${oy}" r="6" fill="#0e0f13" stroke="#fff" stroke-width="2.5"/><text x="${X(x)}" y="${oy+(st.a>0?-14:28)}" text-anchor="middle" class="rt">${fmt(x)}</text>`}
+  if(disc>=0){const r=Math.sqrt(disc);rs=r<1e-9?[st.p]:[st.p-r,st.p+r];for(const x of rs)pts+=`<circle cx="${X(x)}" cy="${oy}" r="5" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>`}
   const vx=X(st.p),vy=Y(st.q);
-  s.innerHTML=`<defs><filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter></defs><style>#plane text{font:12px Inter,sans-serif;fill:#6b7180}#plane .rt{font:600 14px Inter,sans-serif;fill:#fff}#plane .vl{font:600 13px Inter,sans-serif;fill:#8fa6ff}</style>${g}${lab}<line x1="${vx}" x2="${vx}" y1="0" y2="${H}" stroke="#2f5bff" stroke-dasharray="4 6" opacity=".7"/><path d="${d}" fill="none" stroke="#2f5bff" stroke-width="10" opacity=".35" filter="url(#glow)"/><path class="curve${intro?' intro':''}" d="${d}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>${pts}<circle cx="${vx}" cy="${vy}" r="20" fill="#2f5bff" opacity=".25"/><circle cx="${vx}" cy="${vy}" r="9" fill="#2f5bff" stroke="#fff" stroke-width="2.5"/><text x="${vx+16}" y="${vy+(st.a>0?26:-14)}" class="vl">(${fmt(st.p)}, ${fmt(st.q)})</text>`;
+  s.innerHTML=`<style>#plane text{font:12px Inter,sans-serif;fill:var(--soft)}</style>${g}${lab}<path class="curve${intro?' intro':''}" d="${d}" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linecap="round"/>${pts}<circle cx="${vx}" cy="${vy}" r="16" fill="var(--acc)" opacity=".12"/><circle cx="${vx}" cy="${vy}" r="7" fill="var(--acc)" stroke="var(--bg)" stroke-width="2"/>`;
   intro=false;
   const a=st.a,b=-2*a*st.p,c=a*st.p**2+st.q;
   let t='y = '+(a===1?'':a===-1?'−':fmt(a))+'x²';
@@ -302,13 +255,11 @@ function draw(){
   $('vx').textContent=`(${fmt(st.p)}, ${fmt(st.q)})`;
   const D=b**2-4*a*c;
   $('dd').textContent='D = '+fmt(D);
-  $('roots').textContent=Math.abs(D)<1e-9?`중근 x = ${fmt(st.p)}`:D>0?`두 실근 x = ${rs.map(fmt).join(', ')}`:'실근 없음';
+  $('roots').textContent=Math.abs(D)<1e-9?`x = ${fmt(st.p)} (중근)`:D>0?`x = ${rs.map(fmt).join(', ')}`:'실근 없음';
 }
 const roP=new ResizeObserver(draw);roP.observe(s);
 const avals=[-2,-1,-0.5,0.5,1,2];
-const aset=document.querySelector('.aset');
-aset.insertAdjacentHTML('beforeend',avals.map(v=>`<button type="button" data-a="${v}" aria-pressed="${v===st.a}">${v===0.5?'½':v===-0.5?'−½':fmt(v)}</button>`).join(''));
-aset.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.a=+b.dataset.a;for(const x of aset.querySelectorAll('button'))x.setAttribute('aria-pressed',+x.dataset.a===st.a);draw()});
+seg('aset',avals.map(v=>v===0.5?'½':v===-0.5?'−½':fmt(v)),4,i=>{st.a=avals[i];draw()});
 const snap=v=>Math.round(v*4)/4;
 let drag=false;
 const move=e=>{const r=s.getBoundingClientRect();st.p=snap((e.clientX-r.left-ox)/U);st.q=snap((oy-(e.clientY-r.top))/U);draw()};
@@ -317,63 +268,49 @@ s.addEventListener('pointermove',e=>{if(drag)move(e)});
 s.addEventListener('pointerup',()=>drag=false);
 s.addEventListener('keydown',e=>{const k={ArrowLeft:[-.5,0],ArrowRight:[.5,0],ArrowUp:[0,.5],ArrowDown:[0,-.5]}[e.key];if(!k)return;e.preventDefault();st.p+=k[0];st.q+=k[1];draw()});
 
-/* 학년 */
+/* 과정 */
 const grades=[
- ['초5',['약수와 배수','약분과 통분','분수의 덧셈·뺄셈·곱셈','소수의 곱셈','직육면체','평균과 가능성'],'분수 곱셈을 그림 없이 외워서 하다가, 나눗셈과 섞이는 순간 헷갈립니다.'],
- ['초6',['분수·소수의 나눗셈','비와 비율','비례식과 비례배분','원의 넓이','입체도형','여러 가지 그래프'],'비율을 백분율로 바꾸는 문장제에서 무엇을 기준량으로 잡을지 막힙니다.'],
- ['중1',['소인수분해','정수와 유리수','문자와 식','일차방정식','좌표평면과 그래프','기본 도형','통계'],'음수 계산의 부호 실수와, 문장을 일차방정식으로 옮기는 단계에서 많이 틀립니다.'],
- ['중2',['유리수와 순환소수','식의 계산','연립방정식','일차부등식','일차함수','도형의 성질','닮음','확률'],'일차함수 그래프에서 기울기와 절편을 그림으로 읽지 못하면 이후 함수가 전부 어려워집니다.'],
- ['중3',['제곱근과 실수','인수분해','이차방정식','이차함수','삼각비','원의 성질','통계'],'이차함수 꼭짓점을 구할 때 완전제곱식 변형을 공식처럼 외워서 부호를 자주 틀립니다.'],
- ['고1',['공통수학1: 다항식','방정식과 부등식','경우의 수','행렬','공통수학2: 도형의 방정식','집합과 명제','함수'],'이차방정식과 이차함수의 관계, 판별식을 그래프와 연결하지 못해 응용 문제에서 멈춥니다.'],
- ['고2',['대수: 지수·로그','삼각함수','수열','미적분Ⅰ: 함수의 극한','미분','적분'],'지수·로그 함수의 그래프 이동, 수열의 귀납적 정의에서 규칙을 식으로 세우는 부분입니다.'],
- ['고3',['대수','미적분Ⅰ','확률과 통계','진로 선택: 미적분Ⅱ','기하'],'미분으로 그래프 개형을 그리는 문제와 조건부확률에서 시간을 가장 많이 잃습니다.']
+ ['초5',['약수와 배수','약분과 통분','분수의 덧셈·뺄셈·곱셈','소수의 곱셈','직육면체','평균과 가능성'],'분수의 곱셈과 나눗셈이 섞인 계산, 통분 과정의 실수.'],
+ ['초6',['분수·소수의 나눗셈','비와 비율','비례식과 비례배분','원의 넓이','입체도형','여러 가지 그래프'],'비율 문장제에서 기준량과 비교하는 양을 구분하는 부분.'],
+ ['중1',['소인수분해','정수와 유리수','문자와 식','일차방정식','좌표평면과 그래프','기본 도형','통계'],'음수 계산의 부호, 문장을 일차방정식으로 세우는 단계.'],
+ ['중2',['유리수와 순환소수','식의 계산','연립방정식','일차부등식','일차함수','도형의 성질','닮음','확률'],'일차함수 그래프에서 기울기와 절편 읽기, 연립방정식 활용.'],
+ ['중3',['제곱근과 실수','인수분해','이차방정식','이차함수','삼각비','원의 성질','통계'],'완전제곱식으로 꼭짓점을 구할 때의 부호, 인수분해 공식 선택.'],
+ ['고1',['다항식','방정식과 부등식','경우의 수','행렬','도형의 방정식','집합과 명제','함수'],'이차방정식과 이차함수의 관계, 판별식의 활용, 경우의 수의 중복.'],
+ ['고2',['지수와 로그','삼각함수','수열','함수의 극한','미분','적분'],'지수·로그 함수의 그래프 이동, 수열의 귀납적 정의.'],
+ ['고3',['대수','미적분Ⅰ','확률과 통계','미적분Ⅱ','기하'],'미분을 이용한 그래프 개형, 조건부확률.']
 ];
-let gi=4;
-$('tabs').innerHTML=grades.map((g,i)=>`<button type="button" data-i="${i}">${g[0]}</button>`).join('');
-function showGrade(){
-  for(const b of $('tabs').children)b.setAttribute('aria-pressed',+b.dataset.i===gi);
-  const [n,u,k]=grades[gi];
-  $('uTitle').textContent=n+' 수학';
-  $('uChips').innerHTML=u.map(x=>`<span>${x}</span>`).join('');
-  $('uStuck').textContent=k;
-}
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gi=+b.dataset.i;showGrade()});
-showGrade();
+const sub=['초등 5학년','초등 6학년','중학교 1학년','중학교 2학년','중학교 3학년','고등학교 1학년 · 공통수학1, 2','고등학교 2학년 · 대수, 미적분Ⅰ','고등학교 3학년'];
+const showGrade=i=>{const [,u,k]=grades[i];$('uTitle').textContent=sub[i];$('uList').innerHTML=u.map(x=>`<li>${x}</li>`).join('');$('uStuck').textContent=k};
+seg('tabs',grades.map(g=>g[0]),4,showGrade);showGrade(4);
 
 /* 풀이 그래프 */
 {
-  const W=440,H=250,L=30,R=20,T=14,B=30,xa=-2,xb=6,ya=-5,yb=7;
+  const W=440,H=240,L=24,R=16,T=12,B=28,xa=-2,xb=6,ya=-5,yb=7;
   const X=x=>L+(x-xa)/(xb-xa)*(W-L-R),Y=y=>T+(yb-y)/(yb-ya)*(H-T-B);
   const f=x=>x*x-4*x+1;
   let d='',dd='';for(let x=xa;x<=xb+1e-9;x+=0.05){const y=f(x);if(y>yb+1)continue;d+=(d?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1)}
   for(let x=-1;x<=4+1e-9;x+=0.05)dd+=(dd?'L':'M')+X(x).toFixed(1)+' '+Y(f(x)).toFixed(1);
-  $('mini').innerHTML=`<style>#mini text{font:600 13px Inter,"Noto Sans KR",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px}#mini .t{font-weight:400;fill:var(--soft)}</style>
-  <rect x="${X(-1)}" y="${T}" width="${X(4)-X(-1)}" height="${H-T-B}" rx="10" fill="var(--acc)" opacity=".1"/>
-  <line x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--soft)" opacity=".5"/><line x1="${X(0)}" x2="${X(0)}" y1="${T}" y2="${H-B}" stroke="var(--soft)" opacity=".5"/>
-  <path d="${d}" fill="none" stroke="var(--soft)" stroke-width="2" opacity=".35"/><path d="${dd}" fill="none" stroke="var(--acc)" stroke-width="3.5" stroke-linecap="round"/>
-  <line x1="${X(-1)}" x2="${X(-1)}" y1="${Y(6)}" y2="${Y(0)}" stroke="var(--acc)" stroke-dasharray="3 4"/>
-  <circle cx="${X(-1)}" cy="${Y(6)}" r="6" fill="var(--acc)"/><text x="${X(-1)+12}" y="${Y(6)+5}">최댓값 6</text>
-  <circle cx="${X(2)}" cy="${Y(-3)}" r="6" fill="var(--ink)"/><text x="${X(2)}" y="${Y(-3)+24}" text-anchor="middle">최솟값 −3</text>
-  <circle cx="${X(4)}" cy="${Y(1)}" r="5" fill="var(--card)" stroke="var(--soft)" stroke-width="2"/><text class="t" x="${X(4)+10}" y="${Y(0)+20}">x = 4일 때 1</text>
+  $('mini').innerHTML=`<style>#mini text{font:13px Inter,"Noto Sans KR",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}#mini .t{fill:var(--soft)}</style>
+  <rect x="${X(-1)}" y="${T}" width="${X(4)-X(-1)}" height="${H-T-B}" fill="var(--acc)" opacity=".07"/>
+  <line x1="${X(-1)}" x2="${X(-1)}" y1="${T}" y2="${H-B}" stroke="var(--acc)" stroke-dasharray="3 4" opacity=".6"/><line x1="${X(4)}" x2="${X(4)}" y1="${T}" y2="${H-B}" stroke="var(--acc)" stroke-dasharray="3 4" opacity=".6"/>
+  <line x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--soft)"/><line x1="${X(0)}" x2="${X(0)}" y1="${T}" y2="${H-B}" stroke="var(--soft)"/>
+  <path d="${d}" fill="none" stroke="var(--soft)" stroke-width="1.5" opacity=".4"/><path d="${dd}" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="${X(-1)}" cy="${Y(6)}" r="5" fill="var(--acc)"/><text x="${X(-1)+10}" y="${Y(6)+5}">최댓값 6</text>
+  <circle cx="${X(2)}" cy="${Y(-3)}" r="5" fill="var(--ink)"/><text x="${X(2)}" y="${Y(-3)+22}" text-anchor="middle">최솟값 −3</text>
+  <circle cx="${X(4)}" cy="${Y(1)}" r="4.5" fill="var(--bg)" stroke="var(--soft)" stroke-width="1.5"/><text class="t" x="${X(4)+8}" y="${Y(0)+18}">x = 4일 때 1</text>
   <text class="t" x="${X(-1)}" y="${H-8}" text-anchor="middle">−1</text><text class="t" x="${X(4)}" y="${H-8}" text-anchor="middle">4</text>`;
 }
 
 /* 수업료 */
-const opts=['주 1회 · 90분','주 2회 · 90분','주 2회 · 120분'];
-const fees=[['초5~초6',[220000,400000,520000],'연산·문장제 기초'],['중1~중3',[260000,480000,620000],'내신 대비 포함'],['고1',[300000,560000,720000],'공통수학1·2'],['고2~고3',[320000,600000,780000],'내신·수능 함께']];
-let fi=1;
-$('feeTabs').innerHTML=opts.map((l,i)=>`<button type="button" data-i="${i}">${l}</button>`).join('');
-function plans(){
-  for(const b of $('feeTabs').children)b.setAttribute('aria-pressed',+b.dataset.i===fi);
-  const n=[4,8,8][fi],m=[90,90,120][fi];
-  $('plans').innerHTML=fees.map(([g,v,t],i)=>`<div class="plan${i===1?' hot':''}"><span class="g">${g}</span><span class="per">${t}</span><span class="amt">${v[fi].toLocaleString('ko-KR')}원</span><span class="per">4주 ${n}회 · 1회 ${Math.round(v[fi]/n).toLocaleString('ko-KR')}원</span><ul><li>${m}분 1:1 수업</li><li>첫 진단 수업 무료</li><li>매 수업 후 피드백</li></ul></div>`).join('');
-}
-$('feeTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fi=+b.dataset.i;plans()});
-plans();
+const opts=['주 1회 90분','주 2회 90분','주 2회 120분'];
+const fees=[['초5 – 초6',[220000,400000,520000]],['중1 – 중3',[260000,480000,620000]],['고1',[300000,560000,720000]],['고2 – 고3',[320000,600000,780000]]];
+const won=n=>n.toLocaleString('ko-KR')+'원';
+const showFee=i=>{const n=[4,8,8][i],m=[90,90,120][i];$('feeRows').innerHTML=fees.map(([g,v])=>`<tr><th>${g}</th><td class="n">${won(v[i])}</td><td class="n">${won(Math.round(v[i]/n))}</td><td class="n">${m}분 × ${n}회</td></tr>`).join('')};
+seg('feeTabs',opts,1,showFee);showFee(1);
 
-/* 질문 */
-const faq=[['첫 시간도 수업료를 내나요?','전화 상담과 첫 시간 진단은 무료입니다. 계속하기로 정한 뒤부터 받습니다.'],['학원과 같이 다녀도 되나요?','됩니다. 학원 진도를 알려 주시면 겹치지 않게 부족한 단원 위주로 수업합니다.'],['방문 수업과 화상 수업 중 무엇이 나은가요?','중학생까지는 방문을 권합니다. 화상은 태블릿 필기 화면을 같이 보면서 진행해, 이동 시간이 아까운 고등학생에게 맞습니다.'],['수업을 빠지면요?','하루 전까지 말씀해 주시면 같은 주 안에서 보강합니다.'],['수업료는 언제 내나요?','4주 단위로 첫 수업 전에 받습니다.']];
-$('faqList').innerHTML=faq.map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
+/* 문의 */
+const faq=[['첫 수업도 수업료가 있나요?','전화 상담과 첫 진단 수업은 무료입니다.'],['학원과 같이 다녀도 되나요?','가능합니다. 학원 진도를 알려 주시면 겹치지 않게 진행합니다.'],['방문 수업과 화상 수업은 어떻게 다른가요?','방문은 학생 집에서, 화상은 태블릿 필기 화면을 공유하며 진행합니다. 수업 내용은 같습니다.'],['수업을 빠지면 어떻게 하나요?','하루 전까지 알려 주시면 같은 주 안에 보강합니다.'],['수업료는 언제 내나요?','4주 단위로 첫 수업 전에 냅니다.']];
+$('faqList').innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 
 /* 상담 신청 */
 $('fGrade').innerHTML='<option value="">선택</option>'+grades.map(g=>`<option>${g[0]}</option>`).join('');
@@ -385,12 +322,12 @@ $('form').addEventListener('submit',e=>{
   e.preventDefault();
   const v=Object.fromEntries(ids.map(k=>[k,$(k).value.trim()]));
   const miss=[];if(!v.fName)miss.push('학생 이름');if(!v.fGrade)miss.push('학년');if(!/^0\d{1,2}-?\d{3,4}-?\d{4}$/.test(v.fPhone))miss.push('연락처');if(!v.fTime)miss.push('가능한 시간');
-  if(miss.length){$('fErr').textContent=miss.join(', ')+'을(를) 확인해 주세요.';return}
+  if(miss.length){$('fErr').textContent='입력 확인: '+miss.join(', ');return}
   $('fErr').textContent='';
-  text=['수학 과외 상담 신청',`학생: ${v.fName} (${v.fGrade})`,`연락처: ${v.fPhone}`,v.fScore&&`최근 점수: ${v.fScore}`,`가능한 시간: ${v.fTime}`,v.fMemo&&`고민: ${v.fMemo}`].filter(Boolean).join('\n');
-  $('doneText').textContent=text;$('done').classList.add('on');$('done').scrollIntoView({block:'nearest'});
+  text=['수학 과외 상담 신청',`학생: ${v.fName} (${v.fGrade})`,`연락처: ${v.fPhone}`,v.fScore&&`최근 점수: ${v.fScore}`,`가능한 시간: ${v.fTime}`,v.fMemo&&`문의: ${v.fMemo}`].filter(Boolean).join('\n');
+  $('doneText').textContent=text;$('done').classList.add('on');
 });
-$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text);$('copy').textContent='복사됨'}catch(e){$('copy').textContent='직접 선택해서 복사해 주세요'}setTimeout(()=>$('copy').textContent='복사하기',2000)});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text);$('copy').textContent='복사됨'}catch(e){$('copy').textContent='복사 실패'}setTimeout(()=>$('copy').textContent='복사',2000)});
 }
 </script>
 </body>
