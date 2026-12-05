@@ -156,15 +156,15 @@ header .btn:not(.line){background:#fff;color:var(--dk)}
 .units li{padding:10px 0;border-bottom:1px solid var(--line);break-inside:avoid;font-size:15px}
 .label{font-size:14px;color:var(--soft)}
 .cur{list-style:none;margin:0;padding:0}
-.cur li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:0 28px;padding:26px 0;border-top:1px solid var(--line)}
+.cur li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:0 24px;padding:26px 0;border-top:1px solid var(--line)}
 .cur li:last-child{border-bottom:1px solid var(--line)}
-.cur .wk{font-size:15px;font-weight:700;color:var(--acc);padding-top:6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cur .wk{font-size:20px;font-weight:800;color:var(--acc);padding-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cur .wk small{display:block;font-size:13px;font-weight:500;color:var(--soft);margin-top:2px}
 .cur h3{font-size:24px;letter-spacing:-.03em;margin:0 0 6px;line-height:1.35}
 .cur h3 em{font-style:normal;color:var(--soft);font-weight:700;margin-right:10px}
 .cur p{margin:0;font-size:17px;color:var(--ink);opacity:.78}
 html.anim .cur li.rv{transition-delay:0s}
-@media(max-width:640px){.cur li{grid-template-columns:minmax(0,1fr);gap:6px;padding:22px 0}.cur .wk{padding:0}.cur .wk small{display:inline;margin-left:8px}.cur h3{font-size:21px}.cur p{font-size:16px}}
+@media(max-width:640px){.cur li{grid-template-columns:minmax(0,1fr);gap:6px;padding:22px 0}.cur .wk{padding:0;font-size:16px}.cur .wk:empty{display:none}.cur .wk small{display:inline;margin-left:8px}.cur h3{font-size:21px}.cur p{font-size:16px}}
 .steps{list-style:none;margin:0;padding:0;counter-reset:st;border-top:1px solid var(--line)}
 .steps li{counter-increment:st;display:grid;grid-template-columns:80px minmax(0,1fr) minmax(0,2.2fr);gap:4px 24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
 .steps li::before{content:counter(st);font-size:44px;font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--acc)}
@@ -273,10 +273,10 @@ html.anim .rv.in{opacity:1;transform:none}
   <div class="sh"><h2>커리큘럼</h2><p class="soft">다섯 단계로 진행합니다. 기본 개념 및 유형, 심화 개념 및 기출, 기출 플러스는 각 6주입니다.</p></div>
   <div>
     <ol class="cur">
-      <li><div class="wk">1 – 6주<small>6주</small></div><div><h3><em>01</em>기본 개념 및 유형</h3><p>단원별 개념 정리와 대표 유형 풀이</p></div></li>
-      <li><div class="wk">7 – 12주<small>6주</small></div><div><h3><em>02</em>심화 개념 및 기출</h3><p>개념 확장, 고난도 문항과 기출 풀이</p></div></li>
-      <li><div class="wk">13 – 18주<small>6주</small></div><div><h3><em>03</em>기출 플러스</h3><p>기출 변형·확장 문항 반복</p></div></li>
-      <li><div class="wk">19주 ~</div><div><h3><em>04</em>N제</h3><p>실전 N제 문항 세트 풀이</p></div></li>
+      <li><div class="wk">6주</div><div><h3><em>01</em>기본 개념 및 유형</h3><p>단원별 개념 정리와 대표 유형 풀이</p></div></li>
+      <li><div class="wk">6주</div><div><h3><em>02</em>심화 개념 및 기출</h3><p>개념 확장, 고난도 문항과 기출 풀이</p></div></li>
+      <li><div class="wk">6주</div><div><h3><em>03</em>기출 플러스</h3><p>기출 변형·확장 문항 반복</p></div></li>
+      <li><div class="wk"></div><div><h3><em>04</em>N제</h3><p>실전 N제 문항 세트 풀이</p></div></li>
       <li><div class="wk"></div><div><h3><em>05</em>파이널</h3><p>실전 모의고사와 시간 배분 연습</p></div></li>
     </ol>
   </div>
