@@ -6,7 +6,7 @@
 <title>온라인 수학 과외</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <style>
 /* VOICE 단단하고 정확한 온라인 1:1 수학 과외. 홍보 문구 없이 사실만
    IDEA 학생 학습 분석 앱: 사이트 자체가 그 앱의 소개이자 입구
@@ -165,6 +165,30 @@ header .btn:not(.line){background:#fff;color:var(--dk)}
 .cur p{margin:0;font-size:17px;color:var(--ink);opacity:.78}
 html.anim .cur li.rv{transition-delay:0s}
 @media(max-width:640px){.cur li{grid-template-columns:minmax(0,1fr);gap:6px;padding:22px 0}.cur .wk{padding:0;font-size:16px}.cur .wk:empty{display:none}.cur .wk small{display:inline;margin-left:8px}.cur h3{font-size:21px}.cur p{font-size:16px}}
+.note{background:var(--dk);color:#eeeff2;border:0;padding:0;height:260vh}
+.note .stk>.wrap{width:100%;box-sizing:border-box}
+.note .stk{position:sticky;top:62px;height:calc(100vh - 62px);display:grid;align-content:center;padding-block:24px}
+.note .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px 16px;flex-wrap:wrap;margin-bottom:18px}
+.note h2{color:#fff}
+.note .hd span{color:#8b909b;font-size:14px}
+.tab{background:#1a1b20;border-radius:28px;padding:14px;box-shadow:0 40px 80px -30px rgba(0,0,0,.8);max-width:calc((100vh - 230px) * 16 / 8.4 + 28px);margin-inline:auto}
+.paper{position:relative;background:#f6f5f0;border-radius:16px;aspect-ratio:16/8.4;overflow:hidden;color:#1c1d22;background-image:radial-gradient(#d5d3cb 1px,transparent 1.2px);background-size:26px 26px;--fs:clamp(18px,min(3.4vw,5.6vh),46px)}
+.paper .bar{position:absolute;inset:0 0 auto;height:34px;background:#eceae3;border-bottom:1px solid #dcdad2;display:flex;align-items:center;gap:6px;padding:0 14px;font:500 12px Inter,"Noto Sans KR",sans-serif;color:#77756d}
+.paper .bar i{width:9px;height:9px;border-radius:50%;background:#cfcdc5}
+.paper .bar b{margin-left:auto;font-weight:600;color:#3b5bfd}
+.hw{position:absolute;left:4.5%;top:calc(34px + 4%);width:62%;font-family:"Nanum Pen Script",cursive;font-size:var(--fs);line-height:1.22}
+.hw div{white-space:nowrap;width:max-content;position:relative;clip-path:inset(-20% 100% -20% 0)}
+.hw .q{font-family:"Noto Sans KR",sans-serif;font-size:calc(var(--fs)*.42);line-height:1.5;color:#3d3f46;margin-bottom:.5em;font-weight:500}
+.hw .xo{color:#8a8c93}
+.hw .xo::after{content:"";position:absolute;left:.3em;right:-.2em;top:54%;height:3px;border-radius:2px;background:#e0393e;transform:scaleX(var(--s,0));transform-origin:left;transform:scaleX(var(--s,0)) rotate(-1deg)}
+.hw .r{color:#e0393e}
+.hw .b{color:#2346e0;margin-top:.15em}
+.hw .b::after{content:"";position:absolute;inset:-.06em -.3em -.02em -.3em;border:2.5px solid #2346e0;border-radius:50%;opacity:var(--o,0);transform:rotate(-1.5deg)}
+.paper svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.paper svg .d{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.paper svg text{font-family:"Nanum Pen Script",cursive}
+html:not(.anim) .hw div{clip-path:none}
+@media(max-width:760px){.note{height:auto}.note .stk{position:static;height:auto;padding-block:72px}.tab{padding:8px;border-radius:20px}.paper{aspect-ratio:auto;padding:48px 16px 22px;--fs:24px}.hw{position:static;width:auto}.hw div{white-space:normal;width:auto}.hw .b{width:max-content;max-width:100%}.hw div{clip-path:none!important}.hw .xo{--s:1!important;width:max-content;max-width:100%}.hw .b{--o:1!important}.paper svg{display:none}}
 .steps{list-style:none;margin:0;padding:0;counter-reset:st;border-top:1px solid var(--line)}
 .steps li{counter-increment:st;display:grid;grid-template-columns:80px minmax(0,1fr) minmax(0,2.2fr);gap:4px 24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
 .steps li::before{content:counter(st);font-size:44px;font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--acc)}
@@ -243,6 +267,33 @@ html.anim .rv.in{opacity:1;transform:none}
 </div></div>
 
 <div class="band2" aria-hidden="true"><div class="ln" id="ln1"></div><div class="ln o" id="ln2"></div></div>
+
+<section class="note" id="note" aria-label="수업 필기 예시"><div class="stk"><div class="wrap">
+  <div class="hd"><h2>수업 화면</h2><span>태블릿 필기 공유 · 중3 이차함수 예시</span></div>
+  <div class="tab"><div class="paper">
+    <div class="bar"><i></i><i></i><i></i><span>&nbsp;화면 공유 중</span><b>● REC</b></div>
+    <div class="hw">
+      <div class="q">이차함수 y = 2x² − 8x + 5 의 꼭짓점과 축을 구하시오.</div>
+      <div>y = 2(x² − 4x) + 5</div>
+      <div>&nbsp;&nbsp;= 2(x² − 4x + 4 − 4) + 5</div>
+      <div class="xo">&nbsp;&nbsp;= 2(x − 2)² − 4 + 5</div>
+      <div class="r">&nbsp;&nbsp;= 2(x − 2)² − 8 + 5&nbsp;&nbsp;&nbsp;← −4에도 ×2</div>
+      <div>&nbsp;&nbsp;= 2(x − 2)² − 3</div>
+      <div class="b">꼭짓점 (2, −3),&nbsp; 축 x = 2</div>
+    </div>
+    <svg viewBox="0 0 1600 840" preserveAspectRatio="none" aria-hidden="true">
+      <g class="gx">
+        <path class="d s3" d="M1100 650 H 1540 M1220 250 V 800" stroke="#9a988f" stroke-width="2.5"/>
+        <path class="d s4" d="M1150 290 C 1230 560, 1270 700, 1330 702 C 1390 700, 1430 560, 1510 290" stroke="#1c1d22" stroke-width="4"/>
+        <path class="d s5" d="M1330 260 V 790" stroke="#2346e0" stroke-width="3" stroke-dasharray="10 12"/>
+        <path class="d s6" d="M1330 702 m-12 0 a12 12 0 1 0 24 0 a12 12 0 1 0 -24 0" stroke="#e0393e" stroke-width="4"/>
+      </g>
+    </svg>
+    <svg viewBox="0 0 1600 840" preserveAspectRatio="xMidYMid meet" aria-hidden="true" class="lbl"><g class="gx" font-size="58">
+      <text x="1350" y="752" fill="#e0393e" class="t1">(2, −3)</text><text x="1342" y="300" fill="#2346e0" class="t2">x = 2</text><text x="1546" y="670" fill="#77756d" class="t3">x</text><text x="1232" y="262" fill="#77756d" class="t3">y</text>
+    </g></svg>
+  </div></div>
+</div></div></section>
 
 <section id="analysis"><div class="wrap sec">
   <div class="sh"><h2>학습 분석</h2><p class="soft">학생과 학부모가 같은 화면을 봅니다. 아래는 예시 학생의 리포트입니다.</p><div><button class="btn sm" type="button" id="openLogin2" style="margin-top:8px">학생 로그인</button></div></div>
@@ -387,7 +438,7 @@ function lineChart(svg,data,ref){
     const lab=data.map((v,i)=>`<text x="${X(i)}" y="${H-4}" text-anchor="middle">${i+1}주</text>`).filter((_,i)=>W>300||i%2===0).join('');
     const last=pts[pts.length-1];
     const rd=ref?ref.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(''):'';
-    svg.innerHTML=`<defs><linearGradient id="ga${svg.dataset.k}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3b5bfd" stop-opacity=".45"/><stop offset="1" stop-color="#3b5bfd" stop-opacity="0"/></linearGradient></defs><style>text{font:11px Inter,sans-serif;fill:#6f737d}</style>${g}<path d="${area}" fill="url(#ga${svg.dataset.k})"/>${rd?`<path d="${rd}" fill="none" stroke="#8b909b" stroke-width="2" stroke-dasharray="5 5"/>`:''}<path d="${d}" fill="none" stroke="#3b5bfd" stroke-width="2.5" stroke-linejoin="round"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.5" fill="#9fb2ff"/>`).join('')}<circle cx="${last[0]}" cy="${last[1]}" r="5" fill="#fff" stroke="#3b5bfd" stroke-width="2.5"/><text x="${last[0]-8}" y="${last[1]-10}" text-anchor="end" style="font:600 13px Inter;fill:#fff">${data[data.length-1]}점</text>`;};
+    svg.innerHTML=`<defs><linearGradient id="ga${svg.dataset.k}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3b5bfd" stop-opacity=".45"/><stop offset="1" stop-color="#3b5bfd" stop-opacity="0"/></linearGradient></defs><style>.chart text{font:11px Inter,sans-serif;fill:#6f737d}</style>${g}<path d="${area}" fill="url(#ga${svg.dataset.k})"/>${rd?`<path d="${rd}" fill="none" stroke="#8b909b" stroke-width="2" stroke-dasharray="5 5"/>`:''}<path d="${d}" fill="none" stroke="#3b5bfd" stroke-width="2.5" stroke-linejoin="round"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.5" fill="#9fb2ff"/>`).join('')}<circle cx="${last[0]}" cy="${last[1]}" r="5" fill="#fff" stroke="#3b5bfd" stroke-width="2.5"/><text x="${last[0]-8}" y="${last[1]-10}" text-anchor="end" style="font:600 13px Inter;fill:#fff">${data[data.length-1]}점</text>`;};
   const ro=new ResizeObserver(draw);ro.observe(svg);
 }
 function cmpPane(){
@@ -509,7 +560,17 @@ const fill=(el,w)=>{el.innerHTML=Array(4).fill(w.map(x=>`<span>${x}</span>`).joi
 fill($('ln1'),['초5 – 고3','화상 1:1','수업마다 리포트','주 180분부터']);fill($('ln2'),['점수 추이','단원별 정답률','오답 유형','내신','수능']);
 const hero=document.querySelector('.hero'),win=$('heroWin'),band=document.querySelector('.band2');
 let ticking=false;
+const note=$('note'),hwl=[...note.querySelectorAll('.hw div')],np=[...note.querySelectorAll('svg .d')],nt=[...note.querySelectorAll('svg text')];
+np.forEach(e=>{e.setAttribute('pathLength','1');if(!e.getAttribute('stroke-dasharray'))e.style.strokeDasharray='1 1'});
+const hx=note.querySelector('.hw .xo'),hb=note.querySelector('.hw .b');
+const seq=[...hwl.slice(0,4).map(e=>['l',e]),['v',hx,'--s'],...hwl.slice(4).map(e=>['l',e]),['p',np[0]],['p',np[1]],['p',np[2]],['p',np[3]],['t',nt],['v',hb,'--o']];
+const drawNote=p=>{const n=seq.length;seq.forEach(([k,e],i)=>{const v=Math.min(1,Math.max(0,p*n-i));
+  if(k==='l')e.style.clipPath=v>=1?'none':`inset(-20% ${(1-v)*100}% -20% 0)`;
+  else if(k==='v')e.style.setProperty(seq[i][2],v);
+  else if(k==='t')e.forEach(t=>t.style.opacity=v);
+  else if(e.getAttribute('stroke-dasharray'))e.style.opacity=v;else e.style.strokeDashoffset=1-v});};
 const frame=()=>{ticking=false;
+  if(!reduce&&innerWidth>760){const r=note.getBoundingClientRect(),span=note.offsetHeight-innerHeight;drawNote(Math.min(1,Math.max(0,(-r.top+innerHeight*.35)/(span*.85))))}else drawNote(1);
   const y=scrollY,hh=hero.offsetHeight,p=Math.min(1,Math.max(0,y/hh));
   if(!reduce){win.style.transform=`rotateX(${(1-p)*10}deg) translateY(${-p*40}px) scale(${1+p*.04})`;hero.querySelector('.wrap>div').style.opacity=1-p*1.1}
   const r=band.getBoundingClientRect(),q=(innerHeight-r.top)/(innerHeight+r.height),w=$('ln1').scrollWidth/4;
