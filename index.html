@@ -155,22 +155,16 @@ header .btn:not(.line){background:#fff;color:var(--dk)}
 .units{list-style:none;margin:0;padding:0;columns:2;column-gap:32px}
 .units li{padding:10px 0;border-bottom:1px solid var(--line);break-inside:avoid;font-size:15px}
 .label{font-size:14px;color:var(--soft)}
-.track{display:grid;grid-template-columns:6fr 6fr 6fr 5fr 5fr;gap:6px;margin-bottom:8px}
-.track div{height:60px;border-radius:10px;background:var(--acc);color:#fff;display:flex;align-items:flex-end;justify-content:space-between;padding:0 12px 9px;font-size:13px;font-weight:600;transform-origin:left;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.track div:nth-child(2){background:#2a44c9}.track div:nth-child(3){background:#1c2f8f}
-.track div.o{background:transparent;border:1.5px dashed var(--soft);color:var(--soft)}
-.track b{font-size:20px;letter-spacing:-.03em;line-height:1}
-html.anim .track:not(.in) div{transform:scaleX(0)}
-.track div:nth-child(2){transition-delay:.12s}.track div:nth-child(3){transition-delay:.24s}.track div:nth-child(4){transition-delay:.36s}.track div:nth-child(5){transition-delay:.48s}
-.wk{display:grid;grid-template-columns:6fr 6fr 6fr 10fr;gap:6px;font-size:12px;color:var(--soft);margin-bottom:28px;font-variant-numeric:tabular-nums}
-.wk span:last-child{display:flex;justify-content:space-between}
-.cur{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.cur li{display:grid;grid-template-columns:44px minmax(0,1.2fr) 64px minmax(0,2fr);gap:4px 20px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line)}
-.cur li>i{font-style:normal;font-weight:800;font-size:15px;color:var(--acc);font-variant-numeric:tabular-nums}
-.cur h3{font-size:20px;margin:0}
-.cur li>b{font-size:15px;white-space:nowrap}
-.cur li>span{color:var(--soft)}
-@media(max-width:640px){.track{grid-template-columns:repeat(3,minmax(0,1fr)) repeat(2,minmax(0,.8fr))}.track div{height:52px;padding:0 8px 8px;font-size:11px}.track b{font-size:15px}.track div span{display:none}.wk{display:none}.cur li{grid-template-columns:36px minmax(0,1fr) auto}.cur li>span{grid-column:2/4}}
+.cur{list-style:none;margin:0;padding:0}
+.cur li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:0 28px;padding:26px 0;border-top:1px solid var(--line)}
+.cur li:last-child{border-bottom:1px solid var(--line)}
+.cur .wk{font-size:15px;font-weight:700;color:var(--acc);padding-top:6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cur .wk small{display:block;font-size:13px;font-weight:500;color:var(--soft);margin-top:2px}
+.cur h3{font-size:24px;letter-spacing:-.03em;margin:0 0 6px;line-height:1.35}
+.cur h3 em{font-style:normal;color:var(--soft);font-weight:700;margin-right:10px}
+.cur p{margin:0;font-size:17px;color:var(--ink);opacity:.78}
+html.anim .cur li.rv{transition-delay:0s}
+@media(max-width:640px){.cur li{grid-template-columns:minmax(0,1fr);gap:6px;padding:22px 0}.cur .wk{padding:0}.cur .wk small{display:inline;margin-left:8px}.cur h3{font-size:21px}.cur p{font-size:16px}}
 .steps{list-style:none;margin:0;padding:0;counter-reset:st;border-top:1px solid var(--line)}
 .steps li{counter-increment:st;display:grid;grid-template-columns:80px minmax(0,1fr) minmax(0,2.2fr);gap:4px 24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
 .steps li::before{content:counter(st);font-size:44px;font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--acc)}
@@ -278,14 +272,12 @@ html.anim .rv.in{opacity:1;transform:none}
 <section id="curri"><div class="wrap sec">
   <div class="sh"><h2>커리큘럼</h2><p class="soft">다섯 단계로 진행합니다. 기본 개념 및 유형, 심화 개념 및 기출, 기출 플러스는 각 6주입니다.</p></div>
   <div>
-    <div class="track" aria-hidden="true"><div><b>01</b><span>6주</span></div><div><b>02</b><span>6주</span></div><div><b>03</b><span>6주</span></div><div class="o"><b>04</b><span>N제</span></div><div class="o"><b>05</b><span>파이널</span></div></div>
-    <div class="wk" aria-hidden="true"><span>1 – 6주</span><span>7 – 12주</span><span>13 – 18주</span><span><span>19주 ~</span></span></div>
     <ol class="cur">
-      <li><i>01</i><h3>기본 개념 및 유형</h3><b>6주</b><span>단원별 개념 정리와 대표 유형 풀이</span></li>
-      <li><i>02</i><h3>심화 개념 및 기출</h3><b>6주</b><span>개념 확장, 고난도 문항과 기출 풀이</span></li>
-      <li><i>03</i><h3>기출 플러스</h3><b>6주</b><span>기출 변형·확장 문항 반복</span></li>
-      <li><i>04</i><h3>N제</h3><b></b><span>실전 N제 문항 세트 풀이</span></li>
-      <li><i>05</i><h3>파이널</h3><b></b><span>실전 모의고사와 시간 배분 연습</span></li>
+      <li><div class="wk">1 – 6주<small>6주</small></div><div><h3><em>01</em>기본 개념 및 유형</h3><p>단원별 개념 정리와 대표 유형 풀이</p></div></li>
+      <li><div class="wk">7 – 12주<small>6주</small></div><div><h3><em>02</em>심화 개념 및 기출</h3><p>개념 확장, 고난도 문항과 기출 풀이</p></div></li>
+      <li><div class="wk">13 – 18주<small>6주</small></div><div><h3><em>03</em>기출 플러스</h3><p>기출 변형·확장 문항 반복</p></div></li>
+      <li><div class="wk">19주 ~</div><div><h3><em>04</em>N제</h3><p>실전 N제 문항 세트 풀이</p></div></li>
+      <li><div class="wk"></div><div><h3><em>05</em>파이널</h3><p>실전 모의고사와 시간 배분 연습</p></div></li>
     </ol>
   </div>
 </div></section>
@@ -527,7 +519,7 @@ addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(f
 addEventListener('resize',frame);frame();
 if(!reduce&&'IntersectionObserver' in window){
   document.documentElement.classList.add('anim');
-  const targets=[...document.querySelectorAll('section h2, section .sh p, .feat div, .demo, .seg, .grades, .track, .cur li, .steps li, .plans, details, form')];
+  const targets=[...document.querySelectorAll('section h2, section .sh p, .feat div, .demo, .seg, .grades, .cur li, .steps li, .plans, details, form')];
   for(const el of targets)el.classList.add('rv');
   document.querySelectorAll('.feat div').forEach((el,i)=>el.style.transitionDelay=(i%2)*100+'ms');
   const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px'});
